@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WT Rental & Services — Event Questionnaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-dark:   #2E4A6B;
+    --blue-mid:    #4A6F96;
+    --blue-light:  #6B90B8;
+    --blue-pale:   #D6E4F0;
+    --blue-ghost:  #EEF4FA;
+    --white:       #FFFFFF;
+    --off-white:   #F8FAFB;
+    --ink:         #1A2733;
+    --ink-mid:     #3D5060;
+    --ink-muted:   #7A8F9E;
+    --border:      #C8D9E8;
+    --error:       #B83232;
+    --gold-accent: #C8A96E;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--off-white);
+    color: var(--ink);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(46,74,107,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(46,74,107,0.04) 0%, transparent 50%);
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--blue-dark);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+  }
+
+  .logo-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .logo-script span {
+    color: var(--gold-accent);
+  }
+
+  .logo-tagline {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--blue-pale);
+    margin-top: 0.5rem;
+  }
+
+  .header-intro {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--blue-dark);
+    padding: 0 2rem 1.5rem;
+  }
+
+  .progress-inner {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  .step-pills {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .step-pill {
+    flex: 1;
+    text-align: center;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    transition: color 0.3s;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(255,255,255,0.12);
+    transition: all 0.3s;
+  }
+
+  .step-pill.active {
+    color: var(--gold-accent);
+    border-bottom-color: var(--gold-accent);
+  }
+
+  .step-pill.done {
+    color: rgba(255,255,255,0.55);
+    border-bottom-color: rgba(255,255,255,0.3);
+  }
+
+  .step-counter {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-align: right;
+    margin-top: 0.4rem;
+  }
+
+  /* ── FORM BODY ── */
+  .form-outer {
+    max-width: 660px;
+    margin: 2.5rem auto 5rem;
+    padding: 0 1.25rem;
+  }
+
+  .step { display: none; }
+  .step.active {
+    display: block;
+    animation: fadeUp 0.35s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STEP HEADER ── */
+  .step-header { margin-bottom: 1.75rem; }
+
+  .step-eyebrow {
+    display: inline-block;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    background: var(--blue-ghost);
+    border: 1px solid var(--blue-pale);
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--blue-dark);
+    line-height: 1.25;
+  }
+
+  .step-desc {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 12px rgba(46,74,107,0.06);
+  }
+
+  /* ── FIELDS ── */
+  .field-group { margin-bottom: 1.4rem; }
+  .field-group:last-child { margin-bottom: 0; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 500px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  label {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 0.45rem;
+  }
+
+  label .req { color: var(--gold-accent); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.75rem 1rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue-mid);
+    box-shadow: 0 0 0 3px rgba(74,111,150,0.1);
+    background: var(--white);
+  }
+
+  input.err, select.err, textarea.err { border-color: var(--error); }
+
+  .err-msg {
+    font-size: 0.7rem;
+    color: var(--error);
+    margin-top: 0.3rem;
+    display: none;
+  }
+
+  .err-msg.show { display: block; }
+
+  textarea { resize: vertical; min-height: 85px; line-height: 1.6; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237A8F9E'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .sec-label {
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--blue-pale);
+    margin-bottom: 0.9rem;
+    margin-top: 1.4rem;
+  }
+
+  .sec-label:first-child { margin-top: 0; }
+
+  /* ── TILE CHECKBOXES / RADIOS ── */
+  .tile-grid {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .tile-grid.c2 { grid-template-columns: 1fr 1fr; }
+  .tile-grid.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  @media (max-width: 480px) {
+    .tile-grid.c2,
+    .tile-grid.c3 { grid-template-columns: 1fr 1fr; }
+  }
+
+  .tile input[type="checkbox"],
+  .tile input[type="radio"] { display: none; }
+
+  .tile label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--ink-mid);
+    line-height: 1.3;
+    transition: all 0.18s;
+  }
+
+  .tile label::before {
+    content: '';
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    background: white;
+    transition: all 0.18s;
+  }
+
+  .tile.radio label::before { border-radius: 50%; }
+
+  .tile input:checked + label {
+    border-color: var(--blue-mid);
+    background: var(--blue-ghost);
+    color: var(--blue-dark);
+  }
+
+  .tile input:checked + label::before {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 10px 8px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .tile.radio input:checked + label::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='2.2' fill='white'/%3E%3C/svg%3E");
+    background-size: 8px 8px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* ── CONDITIONAL ── */
+  .cond { display: none; margin-top: 0.75rem; }
+  .cond.show { display: block; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-left: 3px solid var(--blue-mid);
+    background: var(--blue-ghost);
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    border-radius: 0 3px 3px 0;
+    margin-top: 1rem;
+  }
+
+  .callout strong { color: var(--blue-dark); font-weight: 700; }
+
+  /* ── PACKAGE HINT ── */
+  .pkg-hint {
+    background: var(--blue-dark);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .pkg-hint-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .pkg-hint-text { flex: 1; }
+
+  .pkg-hint-text strong {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .pkg-hint-text p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 0.85rem 1.75rem;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--blue-dark);
+    color: white;
+  }
+
+  .btn-primary:hover { background: var(--blue-mid); }
+
+  .btn-back {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-back:hover { border-color: var(--blue-mid); color: var(--blue-dark); }
+
+  @media (max-width: 500px) {
+    .nav-row { flex-direction: column-reverse; }
+    .btn { width: 100%; text-align: center; }
+  }
+
+  /* ── SUMMARY ── */
+  .summary-row {
+    display: flex;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--blue-ghost);
+    font-size: 0.82rem;
+    align-items: flex-start;
+  }
+
+  .summary-row:last-child { border-bottom: none; }
+
+  .sum-key {
+    min-width: 140px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-top: 0.1rem;
+    flex-shrink: 0;
+  }
+
+  .sum-val { color: var(--ink); line-height: 1.5; flex: 1; }
+
+  /* ── SUCCESS ── */
+  .success-wrap {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .success-wrap.show { display: block; }
+
+  .success-check {
+    width: 64px; height: 64px;
+    border: 2px solid var(--blue-mid);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.75rem;
+    background: var(--blue-ghost);
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--blue-dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .success-body {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .success-sig {
+    margin-top: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--blue-mid);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .logo-script { font-size: 1.9rem; }
+    .step-title { font-size: 1.5rem; }
+    .card { padding: 1.25rem; }
+    .step-pills { display: none; }
+  }
+</style>
+<script>
+  const EMAILJS_PUBLIC_KEY  = '6nu6HiNfzU297KJdl';
+  const EMAILJS_SERVICE_ID  = 'service_xmxe5uf';
+  const EMAILJS_TEMPLATE_ID = 'template_9bz68vp';
+
+  function sendViaEmailJS(templateParams) {
+    return fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id:  EMAILJS_SERVICE_ID,
+        template_id: EMAILJS_TEMPLATE_ID,
+        user_id:     EMAILJS_PUBLIC_KEY,
+        template_params: templateParams
+      })
+    }).then(res => {
+      if (!res.ok) return res.text().then(t => { throw new Error(t); });
+      return res;
+    });
+  }
+</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-script">WT <span>Wedding</span> Rentals</div>
+  <div class="logo-tagline">Connecticut's Premier Event Rental Company</div>
+  <p class="header-intro">Fill out the form below and we'll be in touch within 24 hours with next steps. The more you share, the faster we can build your estimate.</p>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="step-pills">
+      <div class="step-pill active" id="pill-1">Contact</div>
+      <div class="step-pill" id="pill-2">Event</div>
+      <div class="step-pill" id="pill-3">Tent</div>
+      <div class="step-pill" id="pill-4">Rentals</div>
+      <div class="step-pill" id="pill-5">Logistics</div>
+      <div class="step-pill" id="pill-6">Review</div>
+    </div>
+    <div class="step-counter" id="step-counter">Step 1 of 6</div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-outer">
+
+  <!-- ════════════════════════════
+       STEP 1 — Contact
+  ════════════════════════════ -->
+  <div class="step active" id="step-1">
+    <div class="step-header">
+      <div class="step-eyebrow">Step 01 of 06</div>
+      <h2 class="step-title">Let's start with you.</h2>
+      <p class="step-desc">How should we reach you?</p>
+    </div>
+    <div class="card">
+      <div class="field-row">
+        <div class="field-group">
+          <label for="name">Client Name(s) <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="e.g. Sarah & James Miller">
+          <div class="err-msg" id="err-name">Please enter your name.</div>
+        </div>
+        <div class="field-group">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="(860) 555-0100">
+          <div class="err-msg" id="err-phone">Please enter a phone number.</div>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <div class="err-msg" id="err-email">Please enter a valid email.</div>
+      </div>
+      <div class="field-group">
+        <label for="referral">How did you hear about us?</label>
+        <select id="referral">
+          <option value="">— Select one —</option>
+          <option>Google Search</option>
+          <option>Instagram or Facebook</option>
+          <option>WeddingWire / The Knot</option>
+          <option>Wedding Planner Referral</option>
+          <option>Venue Recommendation</option>
+          <option>Friend or Family</option>
+          <option>Returning Client</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="nav-row">
+      <span></span>
+      <button class="btn btn-primary" onclick="next(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       STEP 2 — Event
+  ════════════════════════════ -->
+  <div class="step" id="step-2">
+    <div class="step-header">
+      <div class="step-eyebrow">Step 02 of 06</div>
+      <h2 class="step-title">Tell us about the event.</h2>
+      <p class="step-desc">The basics that shape everything else.</p>
+    </div>
+    <div class="card">
+      <div class="field-row">
+        <div class="field-group">
+          <label for="date">Event Date <span class="req">*</span></label>
+          <input type="date" id="date">
+          <div class="err-msg" id="err-date">Please select a date.</div>
+        </div>
+        <div class="field-group">
+          <label for="guests">Approximate Guest Count <span class="req">*</span></label>
+          <input type="number" id="guests" min="1" max="2000" placeholder="e.g. 120">
+          <div class="err-msg" id="err-guests">Please enter a guest count.</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="venue">Venue or Location Name <span class="req">*</span></label>
+        <input type="text" id="venue" placeholder="e.g. Dean Mills Farm, Stonington CT">
+        <div class="err-msg" id="err-venue">Please enter the venue or location.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="sec-label">Location Type</div>
+        <div class="tile-grid c2">
+          <div class="tile radio"><input type="radio" name="loc-type" id="lt-res" value="Private Residence"><label for="lt-res">Private Residence</label></div>
+          <div class="tile radio"><input type="radio" name="loc-type" id="lt-ven" value="Event Venue"><label for="lt-ven">Event Venue</label></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="sec-label">Event Type</div>
+        <div class="tile-grid c2">
+          <div class="tile radio"><input type="radio" name="event-type" id="et-wed" value="Wedding"><label for="et-wed">Wedding</label></div>
+          <div class="tile radio"><input type="radio" name="event-type" id="et-shower" value="Bridal Shower"><label for="et-shower">Bridal Shower</label></div>
+          <div class="tile radio"><input type="radio" name="event-type" id="et-corp" value="Corporate / Party"><label for="et-corp">Corporate / Party</label></div>
+          <div class="tile radio"><input type="radio" name="event-type" id="et-other" value="Other"><label for="et-other">Other</label></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="sec-label">Dining Style</div>
+        <div class="tile-grid c2">
+          <div class="tile"><input type="checkbox" id="ds-buf" name="dining" value="Buffet"><label for="ds-buf">Buffet</label></div>
+          <div class="tile"><input type="checkbox" id="ds-sit" name="dining" value="Sit-Down Dinner"><label for="ds-sit">Sit-Down Dinner</label></div>
+          <div class="tile"><input type="checkbox" id="ds-ft" name="dining" value="Food Trucks"><label for="ds-ft">Food Trucks</label></div>
+          <div class="tile"><input type="checkbox" id="ds-oth" name="dining" value="Other"><label for="ds-oth">Other / Not Sure</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-hint">
+      <div class="pkg-hint-icon">📦</div>
+      <div class="pkg-hint-text">
+        <strong>Have you seen our packages?</strong>
+        <p>We offer curated Classic and Premier packages starting at $5,775 based on guest count. Great starting point before customizing. Ask us about them when we connect.</p>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="back(2)">← Back</button>
+      <button class="btn btn-primary" onclick="next(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       STEP 3 — Tent & Structure
+  ════════════════════════════ -->
+  <div class="step" id="step-3">
+    <div class="step-header">
+      <div class="step-eyebrow">Step 03 of 06</div>
+      <h2 class="step-title">Tent & structure.</h2>
+      <p class="step-desc">Select anything you're considering — nothing is locked in yet.</p>
+    </div>
+    <div class="card">
+
+      <div class="sec-label">Tent Style</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="t-sail" name="tent" value="Stillwater Sailcloth"><label for="t-sail">Stillwater Sailcloth</label></div>
+        <div class="tile"><input type="checkbox" id="t-highpeak" name="tent" value="High Peak Pole Tent"><label for="t-highpeak">High Peak Pole Tent</label></div>
+        <div class="tile"><input type="checkbox" id="t-trad" name="tent" value="Traditional Pole Tent"><label for="t-trad">Traditional Pole Tent</label></div>
+        <div class="tile"><input type="checkbox" id="t-frame" name="tent" value="Frame Tent"><label for="t-frame">Frame Tent</label></div>
+        <div class="tile"><input type="checkbox" id="t-clear" name="tent" value="Clear Top Frame Tent"><label for="t-clear">Clear Top Frame Tent</label></div>
+        <div class="tile"><input type="checkbox" id="t-glamp" name="tent" value="Glamping Tent"><label for="t-glamp">Glamping Tent (Boho)</label></div>
+        <div class="tile"><input type="checkbox" id="t-unsure" name="tent" value="Not Sure Yet"><label for="t-unsure">Not Sure Yet</label></div>
+      </div>
+
+      <div class="sec-label">Sidewalls</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="sw-cath" name="sw" value="Cathedral Window (Standard)"><label for="sw-cath">Cathedral Window (Standard)</label></div>
+        <div class="tile"><input type="checkbox" id="sw-clear" name="sw" value="Clear Sidewalls"><label for="sw-clear">Clear Sidewalls</label></div>
+        <div class="tile"><input type="checkbox" id="sw-solid" name="sw" value="Solid White"><label for="sw-solid">Solid White</label></div>
+        <div class="tile"><input type="checkbox" id="sw-none" name="sw" value="Open / No Sidewalls"><label for="sw-none">Open / No Sidewalls</label></div>
+      </div>
+
+      <div class="sec-label">Permit & Flooring</div>
+      <div class="field-row">
+        <div>
+          <label>Tent Permit Needed?</label>
+          <div class="tile-grid">
+            <div class="tile radio"><input type="radio" name="permit" id="p-yes" value="Yes"><label for="p-yes">Yes</label></div>
+            <div class="tile radio"><input type="radio" name="permit" id="p-no" value="No"><label for="p-no">No</label></div>
+            <div class="tile radio"><input type="radio" name="permit" id="p-uns" value="Unsure"><label for="p-uns">Unsure</label></div>
+          </div>
+        </div>
+        <div>
+          <label>Flooring Needed?</label>
+          <div class="tile-grid">
+            <div class="tile radio"><input type="radio" name="flooring" id="fl-yes" value="Yes" onchange="showCond('floor-type-wrap',true)"><label for="fl-yes">Yes</label></div>
+            <div class="tile radio"><input type="radio" name="flooring" id="fl-no" value="No" onchange="showCond('floor-type-wrap',false)"><label for="fl-no">No</label></div>
+            <div class="tile radio"><input type="radio" name="flooring" id="fl-uns" value="Unsure" onchange="showCond('floor-type-wrap',false)"><label for="fl-uns">Unsure</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="cond" id="floor-type-wrap">
+        <label for="floor-type">Flooring Type</label>
+        <select id="floor-type">
+          <option value="">— Select if known —</option>
+          <option>Dance Floor Only</option>
+          <option>Full Tent Flooring</option>
+          <option>Not Sure</option>
+        </select>
+      </div>
+
+      <div class="sec-label">Drapery & Interior</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="dr-liner" name="drapery" value="Full Ceiling / Tent Liner"><label for="dr-liner">Full Ceiling / Tent Liner</label></div>
+        <div class="tile"><input type="checkbox" id="dr-sect" name="drapery" value="Sectional Tent Drapery"><label for="dr-sect">Sectional Tent Drapery</label></div>
+        <div class="tile"><input type="checkbox" id="dr-entrance" name="drapery" value="Entrance Drapery"><label for="dr-entrance">Entrance Drapery</label></div>
+        <div class="tile"><input type="checkbox" id="dr-pole" name="drapery" value="Pole Covers"><label for="dr-pole">Pole Covers</label></div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="back(3)">← Back</button>
+      <button class="btn btn-primary" onclick="next(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       STEP 4 — Rentals
+  ════════════════════════════ -->
+  <div class="step" id="step-4">
+    <div class="step-header">
+      <div class="step-eyebrow">Step 04 of 06</div>
+      <h2 class="step-title">Tables, seating & decor.</h2>
+      <p class="step-desc">Check everything you're thinking about — nothing is final yet.</p>
+    </div>
+    <div class="card">
+
+      <div class="sec-label">Seating</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="ch-garden" name="chairs" value="White Padded Garden Chairs"><label for="ch-garden">White Padded Garden Chairs</label></div>
+        <div class="tile"><input type="checkbox" id="ch-fruit" name="chairs" value="Fruitwood Folding Chairs"><label for="ch-fruit">Fruitwood Folding Chairs</label></div>
+        <div class="tile"><input type="checkbox" id="ch-cross" name="chairs" value="Natural Crossback Chairs"><label for="ch-cross">Natural Crossback Chairs</label></div>
+        <div class="tile"><input type="checkbox" id="ch-bench" name="chairs" value="Farm Benches"><label for="ch-bench">Farm Benches</label></div>
+        <div class="tile"><input type="checkbox" id="ch-basic" name="chairs" value="Basic Folding Chairs"><label for="ch-basic">Basic Folding Chairs</label></div>
+        <div class="tile"><input type="checkbox" id="ch-lounge" name="chairs" value="Outdoor Lounge Package"><label for="ch-lounge">Outdoor Lounge Package</label></div>
+      </div>
+
+      <div class="sec-label">Tables</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="tbl-round" name="tables" value="Round Tables"><label for="tbl-round">Round Tables</label></div>
+        <div class="tile"><input type="checkbox" id="tbl-rect" name="tables" value="Rectangle Tables"><label for="tbl-rect">Rectangle Tables</label></div>
+        <div class="tile"><input type="checkbox" id="tbl-farm" name="tables" value="Farm Tables (Early American)"><label for="tbl-farm">Farm Tables (Early American)</label></div>
+        <div class="tile"><input type="checkbox" id="tbl-cock" name="tables" value="Cocktail / Hightops"><label for="tbl-cock">Cocktail / Hightops</label></div>
+        <div class="tile"><input type="checkbox" id="tbl-sweet" name="tables" value="Sweetheart Table"><label for="tbl-sweet">Sweetheart Table</label></div>
+      </div>
+
+      <div class="sec-label">Floor Plan Extras</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="fp-head" name="fp" value="Head Table"><label for="fp-head">Head Table</label></div>
+        <div class="tile"><input type="checkbox" id="fp-gift" name="fp" value="Gift Table"><label for="fp-gift">Gift Table</label></div>
+        <div class="tile"><input type="checkbox" id="fp-mem" name="fp" value="Memorial Table"><label for="fp-mem">Memorial Table</label></div>
+        <div class="tile"><input type="checkbox" id="fp-des" name="fp" value="Dessert Table"><label for="fp-des">Dessert Table</label></div>
+      </div>
+
+      <div class="sec-label">Lighting</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="li-bistro" name="lighting" value="LED Dimmable Bistro Lights"><label for="li-bistro">LED Dimmable Bistro Lights</label></div>
+        <div class="tile"><input type="checkbox" id="li-crystal" name="lighting" value="Crystal Chandeliers"><label for="li-crystal">Crystal Chandeliers</label></div>
+        <div class="tile"><input type="checkbox" id="li-farm" name="lighting" value="Farmhouse Chandeliers"><label for="li-farm">Farmhouse Chandeliers</label></div>
+        <div class="tile"><input type="checkbox" id="li-uplighting" name="lighting" value="Uplighting"><label for="li-uplighting">Uplighting</label></div>
+        <div class="tile"><input type="checkbox" id="li-outdoor" name="lighting" value="Outdoor String Lighting"><label for="li-outdoor">Outdoor String Lighting</label></div>
+        <div class="tile"><input type="checkbox" id="li-garland" name="lighting" value="Garland Accented Lights"><label for="li-garland">Garland Accented Lights</label></div>
+      </div>
+
+      <div class="sec-label">Bars</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="bar-bb" name="bars" value="Elegant White Beadboard Bar"><label for="bar-bb">Elegant White Beadboard Bar</label></div>
+        <div class="tile"><input type="checkbox" id="bar-ww" name="bars" value="Live Edge Wine Barrel Bar"><label for="bar-ww">Live Edge Wine Barrel Bar</label></div>
+        <div class="tile"><input type="checkbox" id="bar-barn" name="bars" value="Reclaimed Barnwood Bar"><label for="bar-barn">Reclaimed Barnwood Bar</label></div>
+        <div class="tile"><input type="checkbox" id="bar-basic" name="bars" value="Basic Bar Setup"><label for="bar-basic">Basic Bar Setup</label></div>
+      </div>
+
+      <div class="sec-label">Arches & Ceremony</div>
+      <div class="tile-grid c3">
+        <div class="tile"><input type="checkbox" id="arch-birch" name="arches" value="White Birch Arch"><label for="arch-birch">White Birch</label></div>
+        <div class="tile"><input type="checkbox" id="arch-hex" name="arches" value="Hexagon Arch"><label for="arch-hex">Hexagon</label></div>
+        <div class="tile"><input type="checkbox" id="arch-aframe" name="arches" value="A-Frame Arch"><label for="arch-aframe">A-Frame</label></div>
+        <div class="tile"><input type="checkbox" id="arch-lattice" name="arches" value="White Lattice Arch"><label for="arch-lattice">White Lattice</label></div>
+        <div class="tile"><input type="checkbox" id="arch-pergola" name="arches" value="Wooden Pergola Arch"><label for="arch-pergola">Pergola</label></div>
+        <div class="tile"><input type="checkbox" id="arch-chup" name="arches" value="4-Post Chuppah"><label for="arch-chup">Chuppah</label></div>
+      </div>
+
+      <div class="sec-label">Linens</div>
+      <div class="tile-grid c2">
+        <div class="tile radio"><input type="radio" name="linens" id="lin-yes" value="Yes" onchange="showCond('linen-detail',true)"><label for="lin-yes">Yes, I need linens</label></div>
+        <div class="tile radio"><input type="radio" name="linens" id="lin-no" value="No" onchange="showCond('linen-detail',false)"><label for="lin-no">No linens needed</label></div>
+      </div>
+      <div class="cond" id="linen-detail">
+        <label for="linen-colors">Color / Fabric Preference</label>
+        <input type="text" id="linen-colors" placeholder="e.g. Ivory Spun Polyester, Sage Shimmer">
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="back(4)">← Back</button>
+      <button class="btn btn-primary" onclick="next(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       STEP 5 — Logistics
+  ════════════════════════════ -->
+  <div class="step" id="step-5">
+    <div class="step-header">
+      <div class="step-eyebrow">Step 05 of 06</div>
+      <h2 class="step-title">Logistics & site details.</h2>
+      <p class="step-desc">This is where the real planning happens. Be as specific as you can.</p>
+    </div>
+    <div class="card">
+
+      <div class="sec-label">Site Restrictions</div>
+      <div class="tile-grid">
+        <div class="tile"><input type="checkbox" id="sr-drive" name="sr" value="No driving on property"><label for="sr-drive">No driving on the property</label></div>
+        <div class="tile"><input type="checkbox" id="sr-stake" name="sr" value="No staking into ground"><label for="sr-stake">No staking into the ground</label></div>
+        <div class="tile"><input type="checkbox" id="sr-power" name="sr" value="Power limitations"><label for="sr-power">Power limitations at this location</label></div>
+        <div class="tile"><input type="checkbox" id="sr-dates" name="sr" value="Specific delivery/pickup dates"><label for="sr-dates">Must deliver / pick up on specific dates or times</label></div>
+      </div>
+
+      <div class="sec-label">Weather & Rain Plan</div>
+      <div class="tile-grid c2">
+        <div class="tile radio"><input type="radio" name="rainplan" id="rp-yes" value="Yes — I want a plan"><label for="rp-yes">Yes — I want a rain plan</label></div>
+        <div class="tile radio"><input type="radio" name="rainplan" id="rp-disc" value="Let's discuss"><label for="rp-disc">Let's discuss options</label></div>
+        <div class="tile radio"><input type="radio" name="rainplan" id="rp-no" value="Not needed"><label for="rp-no">Not needed / covered venue</label></div>
+        <div class="tile radio"><input type="radio" name="rainplan" id="rp-uns" value="Unsure"><label for="rp-uns">Not sure yet</label></div>
+      </div>
+
+      <div class="sec-label">Vendor & Production Needs</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="vn-cat" name="vn" value="Catering Tent"><label for="vn-cat">Catering Tent</label></div>
+        <div class="tile"><input type="checkbox" id="vn-buf" name="vn" value="Buffet Tables"><label for="vn-buf">Buffet Tables</label></div>
+        <div class="tile"><input type="checkbox" id="vn-gen" name="vn" value="Generator"><label for="vn-gen">Generator</label></div>
+        <div class="tile"><input type="checkbox" id="vn-stage" name="vn" value="Stage"><label for="vn-stage">Stage</label></div>
+        <div class="tile"><input type="checkbox" id="vn-dance" name="vn" value="Dance Floor"><label for="vn-dance">Dance Floor</label></div>
+        <div class="tile"><input type="checkbox" id="vn-fog" name="vn" value="Outdoor Fogging (Bug Repellant)"><label for="vn-fog">Outdoor Fogging Service</label></div>
+        <div class="tile"><input type="checkbox" id="vn-heat" name="vn" value="Tent Heaters"><label for="vn-heat">Tent Heaters</label></div>
+      </div>
+
+      <div class="sec-label">Entertainment</div>
+      <div class="tile-grid c2">
+        <div class="tile"><input type="checkbox" id="en-dj" name="ent" value="DJ"><label for="en-dj">DJ</label></div>
+        <div class="tile"><input type="checkbox" id="en-band" name="ent" value="Band"><label for="en-band">Band</label></div>
+        <div class="tile"><input type="checkbox" id="en-djtable" name="ent" value="DJ Table"><label for="en-djtable">DJ Table</label></div>
+      </div>
+
+      <div class="field-group" style="margin-top:1.25rem">
+        <label for="site-notes">Anything else we should know about the site or your vision?</label>
+        <textarea id="site-notes" placeholder="Slopes, access road width, parking proximity, unique layout ideas, special requests, vendor coordination needs…"></textarea>
+      </div>
+
+      <div class="callout">
+        <strong>The more you share here, the less back-and-forth you'll need later.</strong> We've worked at dozens of Connecticut venues and properties — if there's a known quirk, we've probably seen it.
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="back(5)">← Back</button>
+      <button class="btn btn-primary" onclick="next(5)">Review & Submit →</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       STEP 6 — Review
+  ════════════════════════════ -->
+  <div class="step" id="step-6">
+    <div class="step-header">
+      <div class="step-eyebrow">Step 06 of 06</div>
+      <h2 class="step-title">Review your answers.</h2>
+      <p class="step-desc">Everything look right? Hit submit and we'll be in touch within 24 hours.</p>
+    </div>
+    <div class="card">
+      <div id="summary-content"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-back" onclick="back(6)">← Back</button>
+      <button class="btn btn-primary" onclick="submitForm()">Submit ✓</button>
+    </div>
+  </div>
+
+</div><!-- /form-outer -->
+
+<!-- SUCCESS -->
+<div class="form-outer">
+  <div class="success-wrap" id="success">
+    <div class="success-check">
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none">
+        <path d="M2 10l8 8L24 2" stroke="#2E4A6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 class="success-title">We've got you covered.</h2>
+    <p class="success-body">
+      Thank you for taking the time to fill this out. We'll review your details and reach out within 24 hours to discuss next steps and get your estimate started.
+    </p>
+    <p class="success-sig">— Taylor & the WT Rental Team</p>
+    <p style="margin-top:1.5rem; font-size:0.8rem; color:var(--ink-muted);">(860) 968-7027 · WTRental.net</p>
+  </div>
+</div>
+
+<script>
+  let cur = 1;
+  const total = 6;
+
+  function v(id)  { const el=document.getElementById(id); return el ? el.value.trim()||'—' : '—'; }
+  function chk(n) { return [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.value).join(', ')||'—'; }
+  function rad(n) { const e=document.querySelector(`input[name="${n}"]:checked`); return e?e.value:'—'; }
+
+  function showCond(id, show) {
+    document.getElementById(id).classList.toggle('show', show);
+  }
+
+  function updateProgress(n) {
+    for (let i=1; i<=total; i++) {
+      const p = document.getElementById(`pill-${i}`);
+      p.classList.remove('active','done');
+      if (i===n) p.classList.add('active');
+      else if (i<n) p.classList.add('done');
+    }
+    document.getElementById('step-counter').textContent = `Step ${n} of ${total}`;
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+    document.getElementById(`step-${n}`).classList.add('active');
+    cur = n;
+    updateProgress(n);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function validate(n) {
+    let ok = true;
+    function check(id, errId, fn) {
+      const el=document.getElementById(id), err=document.getElementById(errId);
+      const pass=fn(el);
+      el.classList.toggle('err',!pass);
+      if(err) err.classList.toggle('show',!pass);
+      if(!pass) ok=false;
+    }
+    if (n===1) {
+      check('name','err-name', el=>el.value.trim()!=='');
+      check('phone','err-phone', el=>el.value.trim()!=='');
+      check('email','err-email', el=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    }
+    if (n===2) {
+      check('date','err-date', el=>el.value!=='');
+      check('guests','err-guests', el=>el.value.trim()!==''&&parseInt(el.value)>0);
+      check('venue','err-venue', el=>el.value.trim()!=='');
+    }
+    return ok;
+  }
+
+  function next(n) {
+    if (!validate(n)) return;
+    if (n===5) buildSummary();
+    showStep(n+1);
+  }
+
+  function back(n) { showStep(n-1); }
+
+  function buildSummary() {
+    const rows = [
+      ['Client Name(s)', v('name')],
+      ['Phone', v('phone')],
+      ['Email', v('email')],
+      ['How Heard', v('referral')],
+      ['Event Date', v('date')],
+      ['Guest Count', v('guests')],
+      ['Venue / Location', v('venue')],
+      ['Location Type', rad('loc-type')],
+      ['Event Type', rad('event-type')],
+      ['Dining Style', chk('dining')],
+      ['Tent Style', chk('tent')],
+      ['Sidewalls', chk('sw')],
+      ['Permit', rad('permit')],
+      ['Flooring', rad('flooring')],
+      ['Floor Type', v('floor-type')],
+      ['Drapery / Interior', chk('drapery')],
+      ['Seating', chk('chairs')],
+      ['Tables', chk('tables')],
+      ['Floor Plan Extras', chk('fp')],
+      ['Lighting', chk('lighting')],
+      ['Bar Selection', chk('bars')],
+      ['Arches', chk('arches')],
+      ['Linens', rad('linens')],
+      ['Linen Colors', v('linen-colors')],
+      ['Site Restrictions', chk('sr')],
+      ['Rain Plan', rad('rainplan')],
+      ['Vendor / Production', chk('vn')],
+      ['Entertainment', chk('ent')],
+      ['Additional Notes', v('site-notes')],
+    ];
+
+    document.getElementById('summary-content').innerHTML = rows.map(([k,val])=>`
+      <div class="summary-row">
+        <span class="sum-key">${k}</span>
+        <span class="sum-val">${val}</span>
+      </div>`).join('');
+  }
+
+  function collectData() {
+    return {
+      client_name:       v('name'),
+      phone:             v('phone'),
+      email:             v('email'),
+      how_heard:         v('referral'),
+      event_date:        v('date'),
+      guest_count:       v('guests'),
+      venue:             v('venue'),
+      location_type:     rad('loc-type'),
+      event_type:        rad('event-type'),
+      dining_style:      chk('dining'),
+      tent_style:        chk('tent'),
+      sidewalls:         chk('sw'),
+      permit:            rad('permit'),
+      flooring:          rad('flooring'),
+      floor_type:        v('floor-type'),
+      drapery:           chk('drapery'),
+      seating:           chk('chairs'),
+      tables:            chk('tables'),
+      floor_plan_extras: chk('fp'),
+      lighting:          chk('lighting'),
+      bars:              chk('bars'),
+      arches:            chk('arches'),
+      linens:            rad('linens'),
+      linen_colors:      v('linen-colors'),
+      site_restrictions: chk('sr'),
+      rain_plan:         rad('rainplan'),
+      vendor_needs:      chk('vn'),
+      entertainment:     chk('ent'),
+      site_notes:        v('site-notes'),
+      to_email:          'wtrentalandservicesllc@gmail.com',
+    };
+  }
+
+  function submitForm() {
+    const submitBtn = document.querySelector('#step-6 .btn-primary');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    sendViaEmailJS(collectData())
+      .then(() => {
+        document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+        document.querySelector('.progress-wrap').style.display = 'none';
+        document.getElementById('success').classList.add('show');
+        window.scrollTo({top:0,behavior:'smooth'});
+      })
+      .catch((err) => {
+        console.error('EmailJS error:', err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit ✓';
+        alert('There was a problem sending your form. Please try again or call us at (860) 968-7027.');
+      });
+  }
+</script>
+</body>
+</html>
