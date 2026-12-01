@@ -6,6 +6,7 @@
 <title>WT Rental & Services — Event Questionnaire</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
@@ -526,62 +527,54 @@
     .card { padding: 1.25rem; }
     .step-pills { display: none; }
   }
-</style>
-<script>
-  const EMAILJS_PUBLIC_KEY  = '6nu6HiNfzU297KJdl';
-  const EMAILJS_SERVICE_ID  = 'service_xmxe5uf';
-  const EMAILJS_TEMPLATE_ID = 'template_9bz68vp';
 
-  function sendViaEmailJS(templateParams) {
-    return fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service_id:  EMAILJS_SERVICE_ID,
-        template_id: EMAILJS_TEMPLATE_ID,
-        user_id:     EMAILJS_PUBLIC_KEY,
-        template_params: templateParams
-      })
-    }).then(res => {
-      if (!res.ok) return res.text().then(t => { throw new Error(t); });
-      return res;
-    });
+
+  /* ── ADDITIONS FOR CONDITIONAL FORM ── */
+  .hide { display: none !important; }
+  .blk { margin-bottom: 1.4rem; }
+  .blk:last-child { margin-bottom: 0; }
+  input[type="time"] {
+    width: 100%; background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 3px; padding: 0.75rem 1rem; font-family: 'Lato', sans-serif;
+    font-size: 0.88rem; font-weight: 300; color: var(--ink); outline: none; appearance: none;
   }
-</script>
+  .tile-grid.c1 { grid-template-columns: 1fr; }
+  .tile .lbl small { display: block; font-size: 0.68rem; color: var(--ink-muted); font-weight: 300; margin-top: 2px; }
+  .tile .qty { display: none; margin-top: 0.35rem; padding: 0.45rem 0.7rem; font-size: 0.78rem; }
+  .tile input:checked ~ .qty { display: block; }
+  .sub-note { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.65; margin: -0.3rem 0 0.8rem; }
+  .sum-sec { margin-bottom: 1.4rem; }
+  .sum-sec:last-child { margin-bottom: 0; }
+  .sum-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--blue-pale); padding-bottom: 0.4rem; margin-bottom: 0.3rem; }
+  .sum-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue-mid); }
+  .edit-link { background: none; border: none; color: var(--blue-mid); font-family: 'Lato', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; text-decoration: underline; }
+  .sum-val { white-space: pre-line; }
+  .step-pills { flex-wrap: nowrap; }
+</style>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="site-header">
-  <div class="logo-script">WT <span>Wedding</span> Rentals</div>
-  <div class="logo-tagline">Connecticut's Premier Event Rental Company</div>
-  <p class="header-intro">Fill out the form below and we'll be in touch within 24 hours with next steps. The more you share, the faster we can build your estimate.</p>
+  <div class="logo-script">WT <span>Rental</span> and Services LLC</div>
+  <div class="logo-tagline">Connecticut's Premier Wedding Rental Company</div>
+  <p class="header-intro">Fill out the form below and we'll be in touch with next steps. The more you share, the easier it is for us to build your estimate.</p>
 </header>
 
 <!-- PROGRESS -->
-<div class="progress-wrap">
+<div class="progress-wrap" id="progress">
   <div class="progress-inner">
-    <div class="step-pills">
-      <div class="step-pill active" id="pill-1">Contact</div>
-      <div class="step-pill" id="pill-2">Event</div>
-      <div class="step-pill" id="pill-3">Tent</div>
-      <div class="step-pill" id="pill-4">Rentals</div>
-      <div class="step-pill" id="pill-5">Logistics</div>
-      <div class="step-pill" id="pill-6">Review</div>
-    </div>
-    <div class="step-counter" id="step-counter">Step 1 of 6</div>
+    <div class="step-pills" id="pills"></div>
+    <div class="step-counter" id="step-counter"></div>
   </div>
 </div>
 
-<!-- FORM -->
 <div class="form-outer">
 
-  <!-- ════════════════════════════
-       STEP 1 — Contact
-  ════════════════════════════ -->
-  <div class="step active" id="step-1">
+  <!-- ═════════ CONTACT ═════════ -->
+  <div class="step active" id="step-contact">
     <div class="step-header">
-      <div class="step-eyebrow">Step 01 of 06</div>
+      <div class="step-eyebrow" data-eyebrow></div>
       <h2 class="step-title">Let's start with you.</h2>
       <p class="step-desc">How should we reach you?</p>
     </div>
@@ -620,20 +613,25 @@
     </div>
     <div class="nav-row">
       <span></span>
-      <button class="btn btn-primary" onclick="next(1)">Continue →</button>
+      <button class="btn btn-primary" onclick="next()">Continue →</button>
     </div>
   </div>
 
-  <!-- ════════════════════════════
-       STEP 2 — Event
-  ════════════════════════════ -->
-  <div class="step" id="step-2">
+  <!-- ═════════ EVENT ═════════ -->
+  <div class="step" id="step-event">
     <div class="step-header">
-      <div class="step-eyebrow">Step 02 of 06</div>
+      <div class="step-eyebrow" data-eyebrow></div>
       <h2 class="step-title">Tell us about the event.</h2>
       <p class="step-desc">The basics that shape everything else.</p>
     </div>
     <div class="card">
+
+      <div class="blk">
+        <div class="sec-label">What can we help you with? <span class="req" style="color:var(--gold-accent)">*</span></div>
+        <div id="g-need"></div>
+        <div class="err-msg" id="err-need">Please choose the option that fits best.</div>
+      </div>
+
       <div class="field-row">
         <div class="field-group">
           <label for="date">Event Date <span class="req">*</span></label>
@@ -653,36 +651,41 @@
         <div class="err-msg" id="err-venue">Please enter the venue or location.</div>
       </div>
 
-      <div class="field-group">
+      <div class="blk">
         <div class="sec-label">Location Type</div>
-        <div class="tile-grid c2">
-          <div class="tile radio"><input type="radio" name="loc-type" id="lt-res" value="Private Residence"><label for="lt-res">Private Residence</label></div>
-          <div class="tile radio"><input type="radio" name="loc-type" id="lt-ven" value="Event Venue"><label for="lt-ven">Event Venue</label></div>
-        </div>
+        <div id="g-loc"></div>
       </div>
 
-      <div class="field-group">
+      <div class="blk">
         <div class="sec-label">Event Type</div>
-        <div class="tile-grid c2">
-          <div class="tile radio"><input type="radio" name="event-type" id="et-wed" value="Wedding"><label for="et-wed">Wedding</label></div>
-          <div class="tile radio"><input type="radio" name="event-type" id="et-shower" value="Bridal Shower"><label for="et-shower">Bridal Shower</label></div>
-          <div class="tile radio"><input type="radio" name="event-type" id="et-corp" value="Corporate / Party"><label for="et-corp">Corporate / Party</label></div>
-          <div class="tile radio"><input type="radio" name="event-type" id="et-other" value="Other"><label for="et-other">Other</label></div>
+        <div id="g-event-type"></div>
+      </div>
+
+      <div class="blk" data-blk="evother">
+        <label for="ev-other">Tell us a bit about the event</label>
+        <input type="text" id="ev-other" placeholder="e.g. Company summer party, graduation, memorial">
+      </div>
+
+      <div class="blk" data-blk="ceremony">
+        <div class="sec-label">Will the ceremony take place on site?</div>
+        <div id="g-ceremony"></div>
+      </div>
+
+      <div class="blk" data-blk="chairplan">
+        <div class="sec-label">Ceremony Seating</div>
+        <div id="g-chairplan"></div>
+        <div class="callout hide" id="chair-note" data-blk="chairnote">
+          If the same chairs will be used for both the ceremony and reception, please coordinate with your caterer or event coordinator to arrange for chairs to be relocated following the ceremony.
         </div>
       </div>
 
-      <div class="field-group">
+      <div class="blk">
         <div class="sec-label">Dining Style</div>
-        <div class="tile-grid c2">
-          <div class="tile"><input type="checkbox" id="ds-buf" name="dining" value="Buffet"><label for="ds-buf">Buffet</label></div>
-          <div class="tile"><input type="checkbox" id="ds-sit" name="dining" value="Sit-Down Dinner"><label for="ds-sit">Sit-Down Dinner</label></div>
-          <div class="tile"><input type="checkbox" id="ds-ft" name="dining" value="Food Trucks"><label for="ds-ft">Food Trucks</label></div>
-          <div class="tile"><input type="checkbox" id="ds-oth" name="dining" value="Other"><label for="ds-oth">Other / Not Sure</label></div>
-        </div>
+        <div id="g-dining"></div>
       </div>
     </div>
 
-    <div class="pkg-hint">
+    <div class="pkg-hint" data-blk="pkg">
       <div class="pkg-hint-icon">📦</div>
       <div class="pkg-hint-text">
         <strong>Have you seen our packages?</strong>
@@ -691,214 +694,216 @@
     </div>
 
     <div class="nav-row">
-      <button class="btn btn-back" onclick="back(2)">← Back</button>
-      <button class="btn btn-primary" onclick="next(2)">Continue →</button>
+      <button class="btn btn-back" onclick="back()">← Back</button>
+      <button class="btn btn-primary" onclick="next()">Continue →</button>
     </div>
   </div>
 
-  <!-- ════════════════════════════
-       STEP 3 — Tent & Structure
-  ════════════════════════════ -->
-  <div class="step" id="step-3">
+  <!-- ═════════ TENT ═════════ -->
+  <div class="step" id="step-tent">
     <div class="step-header">
-      <div class="step-eyebrow">Step 03 of 06</div>
+      <div class="step-eyebrow" data-eyebrow></div>
       <h2 class="step-title">Tent & structure.</h2>
       <p class="step-desc">Select anything you're considering — nothing is locked in yet.</p>
     </div>
     <div class="card">
 
-      <div class="sec-label">Tent Style</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="t-sail" name="tent" value="Stillwater Sailcloth"><label for="t-sail">Stillwater Sailcloth</label></div>
-        <div class="tile"><input type="checkbox" id="t-highpeak" name="tent" value="High Peak Pole Tent"><label for="t-highpeak">High Peak Pole Tent</label></div>
-        <div class="tile"><input type="checkbox" id="t-trad" name="tent" value="Traditional Pole Tent"><label for="t-trad">Traditional Pole Tent</label></div>
-        <div class="tile"><input type="checkbox" id="t-frame" name="tent" value="Frame Tent"><label for="t-frame">Frame Tent</label></div>
-        <div class="tile"><input type="checkbox" id="t-clear" name="tent" value="Clear Top Frame Tent"><label for="t-clear">Clear Top Frame Tent</label></div>
-        <div class="tile"><input type="checkbox" id="t-glamp" name="tent" value="Glamping Tent"><label for="t-glamp">Glamping Tent (Boho)</label></div>
-        <div class="tile"><input type="checkbox" id="t-unsure" name="tent" value="Not Sure Yet"><label for="t-unsure">Not Sure Yet</label></div>
+      <div class="blk">
+        <div class="sec-label">What are your tenting needs?</div>
+        <div id="g-tentneed"></div>
       </div>
 
-      <div class="sec-label">Sidewalls</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="sw-cath" name="sw" value="Cathedral Window (Standard)"><label for="sw-cath">Cathedral Window (Standard)</label></div>
-        <div class="tile"><input type="checkbox" id="sw-clear" name="sw" value="Clear Sidewalls"><label for="sw-clear">Clear Sidewalls</label></div>
-        <div class="tile"><input type="checkbox" id="sw-solid" name="sw" value="Solid White"><label for="sw-solid">Solid White</label></div>
-        <div class="tile"><input type="checkbox" id="sw-none" name="sw" value="Open / No Sidewalls"><label for="sw-none">Open / No Sidewalls</label></div>
+      <div class="blk" data-blk="tsize">
+        <label for="tent-size">Do you have a specific tent size in mind?</label>
+        <input type="text" id="tent-size" placeholder="e.g. 40' x 60', or unsure">
       </div>
 
-      <div class="sec-label">Permit & Flooring</div>
-      <div class="field-row">
-        <div>
-          <label>Tent Permit Needed?</label>
-          <div class="tile-grid">
-            <div class="tile radio"><input type="radio" name="permit" id="p-yes" value="Yes"><label for="p-yes">Yes</label></div>
-            <div class="tile radio"><input type="radio" name="permit" id="p-no" value="No"><label for="p-no">No</label></div>
-            <div class="tile radio"><input type="radio" name="permit" id="p-uns" value="Unsure"><label for="p-uns">Unsure</label></div>
-          </div>
-        </div>
-        <div>
-          <label>Flooring Needed?</label>
-          <div class="tile-grid">
-            <div class="tile radio"><input type="radio" name="flooring" id="fl-yes" value="Yes" onchange="showCond('floor-type-wrap',true)"><label for="fl-yes">Yes</label></div>
-            <div class="tile radio"><input type="radio" name="flooring" id="fl-no" value="No" onchange="showCond('floor-type-wrap',false)"><label for="fl-no">No</label></div>
-            <div class="tile radio"><input type="radio" name="flooring" id="fl-uns" value="Unsure" onchange="showCond('floor-type-wrap',false)"><label for="fl-uns">Unsure</label></div>
-          </div>
-        </div>
-      </div>
-      <div class="cond" id="floor-type-wrap">
-        <label for="floor-type">Flooring Type</label>
-        <select id="floor-type">
-          <option value="">— Select if known —</option>
-          <option>Dance Floor Only</option>
-          <option>Full Tent Flooring</option>
-          <option>Not Sure</option>
-        </select>
+      <div class="blk" data-blk="tsurface">
+        <div class="sec-label">What surface will the tent be installed on?</div>
+        <div id="g-surface"></div>
       </div>
 
-      <div class="sec-label">Drapery & Interior</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="dr-liner" name="drapery" value="Full Ceiling / Tent Liner"><label for="dr-liner">Full Ceiling / Tent Liner</label></div>
-        <div class="tile"><input type="checkbox" id="dr-sect" name="drapery" value="Sectional Tent Drapery"><label for="dr-sect">Sectional Tent Drapery</label></div>
-        <div class="tile"><input type="checkbox" id="dr-entrance" name="drapery" value="Entrance Drapery"><label for="dr-entrance">Entrance Drapery</label></div>
-        <div class="tile"><input type="checkbox" id="dr-pole" name="drapery" value="Pole Covers"><label for="dr-pole">Pole Covers</label></div>
+      <div class="blk" data-blk="tstyle">
+        <div class="sec-label">Tent Style</div>
+        <div id="g-tentstyle"></div>
+      </div>
+
+      <div class="blk" data-blk="tsidewalls">
+        <div class="sec-label">Sidewalls</div>
+        <div id="g-sidewalls"></div>
+      </div>
+
+      <div class="blk" data-blk="tdrapery">
+        <div class="sec-label">Drapery & Interior</div>
+        <div id="g-drapery"></div>
       </div>
 
     </div>
     <div class="nav-row">
-      <button class="btn btn-back" onclick="back(3)">← Back</button>
-      <button class="btn btn-primary" onclick="next(3)">Continue →</button>
+      <button class="btn btn-back" onclick="back()">← Back</button>
+      <button class="btn btn-primary" onclick="next()">Continue →</button>
     </div>
   </div>
 
-  <!-- ════════════════════════════
-       STEP 4 — Rentals
-  ════════════════════════════ -->
-  <div class="step" id="step-4">
+  <!-- ═════════ RENTALS ═════════ -->
+  <div class="step" id="step-rentals">
     <div class="step-header">
-      <div class="step-eyebrow">Step 04 of 06</div>
-      <h2 class="step-title">Tables, seating & decor.</h2>
-      <p class="step-desc">Check everything you're thinking about — nothing is final yet.</p>
+      <div class="step-eyebrow" data-eyebrow></div>
+      <h2 class="step-title" id="rentals-title">Tables, seating & decor.</h2>
+      <p class="step-desc" id="rentals-desc">Check everything you're thinking about — add a quantity if you know it. Nothing is final yet.</p>
     </div>
     <div class="card">
 
-      <div class="sec-label">Seating</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="ch-garden" name="chairs" value="White Padded Garden Chairs"><label for="ch-garden">White Padded Garden Chairs</label></div>
-        <div class="tile"><input type="checkbox" id="ch-fruit" name="chairs" value="Fruitwood Folding Chairs"><label for="ch-fruit">Fruitwood Folding Chairs</label></div>
-        <div class="tile"><input type="checkbox" id="ch-cross" name="chairs" value="Natural Crossback Chairs"><label for="ch-cross">Natural Crossback Chairs</label></div>
-        <div class="tile"><input type="checkbox" id="ch-bench" name="chairs" value="Farm Benches"><label for="ch-bench">Farm Benches</label></div>
-        <div class="tile"><input type="checkbox" id="ch-basic" name="chairs" value="Basic Folding Chairs"><label for="ch-basic">Basic Folding Chairs</label></div>
-        <div class="tile"><input type="checkbox" id="ch-lounge" name="chairs" value="Outdoor Lounge Package"><label for="ch-lounge">Outdoor Lounge Package</label></div>
+      <div class="blk" data-blk="seating">
+        <div class="sec-label" id="seating-label">Seating</div>
+        <div id="g-chairs"></div>
       </div>
 
-      <div class="sec-label">Tables</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="tbl-round" name="tables" value="Round Tables"><label for="tbl-round">Round Tables</label></div>
-        <div class="tile"><input type="checkbox" id="tbl-rect" name="tables" value="Rectangle Tables"><label for="tbl-rect">Rectangle Tables</label></div>
-        <div class="tile"><input type="checkbox" id="tbl-farm" name="tables" value="Farm Tables (Early American)"><label for="tbl-farm">Farm Tables (Early American)</label></div>
-        <div class="tile"><input type="checkbox" id="tbl-cock" name="tables" value="Cocktail / Hightops"><label for="tbl-cock">Cocktail / Hightops</label></div>
-        <div class="tile"><input type="checkbox" id="tbl-sweet" name="tables" value="Sweetheart Table"><label for="tbl-sweet">Sweetheart Table</label></div>
+      <div class="blk" data-blk="cerseating">
+        <label for="cer-seating">Ceremony chairs — style & approximate quantity</label>
+        <input type="text" id="cer-seating" placeholder="e.g. 100 white garden chairs">
       </div>
 
-      <div class="sec-label">Floor Plan Extras</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="fp-head" name="fp" value="Head Table"><label for="fp-head">Head Table</label></div>
-        <div class="tile"><input type="checkbox" id="fp-gift" name="fp" value="Gift Table"><label for="fp-gift">Gift Table</label></div>
-        <div class="tile"><input type="checkbox" id="fp-mem" name="fp" value="Memorial Table"><label for="fp-mem">Memorial Table</label></div>
-        <div class="tile"><input type="checkbox" id="fp-des" name="fp" value="Dessert Table"><label for="fp-des">Dessert Table</label></div>
+      <div class="blk" data-blk="tables">
+        <div class="sec-label">Guest Dining Tables</div>
+        <p class="sub-note">The tables your guests will sit at for dinner. Add a quantity if you know it.</p>
+        <div id="g-dinetables"></div>
       </div>
 
-      <div class="sec-label">Lighting</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="li-bistro" name="lighting" value="LED Dimmable Bistro Lights"><label for="li-bistro">LED Dimmable Bistro Lights</label></div>
-        <div class="tile"><input type="checkbox" id="li-crystal" name="lighting" value="Crystal Chandeliers"><label for="li-crystal">Crystal Chandeliers</label></div>
-        <div class="tile"><input type="checkbox" id="li-farm" name="lighting" value="Farmhouse Chandeliers"><label for="li-farm">Farmhouse Chandeliers</label></div>
-        <div class="tile"><input type="checkbox" id="li-uplighting" name="lighting" value="Uplighting"><label for="li-uplighting">Uplighting</label></div>
-        <div class="tile"><input type="checkbox" id="li-outdoor" name="lighting" value="Outdoor String Lighting"><label for="li-outdoor">Outdoor String Lighting</label></div>
-        <div class="tile"><input type="checkbox" id="li-garland" name="lighting" value="Garland Accented Lights"><label for="li-garland">Garland Accented Lights</label></div>
+      <div class="blk" data-blk="addtables">
+        <div class="sec-label">Additional & Specialty Tables</div>
+        <p class="sub-note">Aside from guest dining tables, what other tables will you need?</p>
+        <div id="g-addtables"></div>
       </div>
 
-      <div class="sec-label">Bars</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="bar-bb" name="bars" value="Elegant White Beadboard Bar"><label for="bar-bb">Elegant White Beadboard Bar</label></div>
-        <div class="tile"><input type="checkbox" id="bar-ww" name="bars" value="Live Edge Wine Barrel Bar"><label for="bar-ww">Live Edge Wine Barrel Bar</label></div>
-        <div class="tile"><input type="checkbox" id="bar-barn" name="bars" value="Reclaimed Barnwood Bar"><label for="bar-barn">Reclaimed Barnwood Bar</label></div>
-        <div class="tile"><input type="checkbox" id="bar-basic" name="bars" value="Basic Bar Setup"><label for="bar-basic">Basic Bar Setup</label></div>
+      <div class="blk" data-blk="specialty">
+        <div class="sec-label">Specialty Furniture</div>
+        <div id="g-specialty"></div>
       </div>
 
-      <div class="sec-label">Arches & Ceremony</div>
-      <div class="tile-grid c3">
-        <div class="tile"><input type="checkbox" id="arch-birch" name="arches" value="White Birch Arch"><label for="arch-birch">White Birch</label></div>
-        <div class="tile"><input type="checkbox" id="arch-hex" name="arches" value="Hexagon Arch"><label for="arch-hex">Hexagon</label></div>
-        <div class="tile"><input type="checkbox" id="arch-aframe" name="arches" value="A-Frame Arch"><label for="arch-aframe">A-Frame</label></div>
-        <div class="tile"><input type="checkbox" id="arch-lattice" name="arches" value="White Lattice Arch"><label for="arch-lattice">White Lattice</label></div>
-        <div class="tile"><input type="checkbox" id="arch-pergola" name="arches" value="Wooden Pergola Arch"><label for="arch-pergola">Pergola</label></div>
-        <div class="tile"><input type="checkbox" id="arch-chup" name="arches" value="4-Post Chuppah"><label for="arch-chup">Chuppah</label></div>
+      <div class="blk" data-blk="lighting">
+        <div class="sec-label">Lighting</div>
+        <div id="g-lighting"></div>
       </div>
 
-      <div class="sec-label">Linens</div>
-      <div class="tile-grid c2">
-        <div class="tile radio"><input type="radio" name="linens" id="lin-yes" value="Yes" onchange="showCond('linen-detail',true)"><label for="lin-yes">Yes, I need linens</label></div>
-        <div class="tile radio"><input type="radio" name="linens" id="lin-no" value="No" onchange="showCond('linen-detail',false)"><label for="lin-no">No linens needed</label></div>
-      </div>
-      <div class="cond" id="linen-detail">
-        <label for="linen-colors">Color / Fabric Preference</label>
-        <input type="text" id="linen-colors" placeholder="e.g. Ivory Spun Polyester, Sage Shimmer">
+      <div class="blk" data-blk="floor">
+        <div class="sec-label">Dance Floors & Flooring</div>
+        <p class="sub-note">Will you need flooring for your event?</p>
+        <div id="g-flooring"></div>
       </div>
 
+      <div class="blk" data-blk="dfdetail">
+        <p class="sub-note">Our dance floors are available in a variety of colors and wood finishes. Choose a classic single-color floor or customize your look with a two-tone checkered pattern.</p>
+        <label>Pattern</label>
+        <div id="g-dfpattern"></div>
+        <div style="height:.9rem"></div>
+        <label>Finish <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--ink-muted)">(choose one — or two for checkered)</span></label>
+        <div id="g-finish"></div>
+      </div>
+
+      <div class="blk" data-blk="linens">
+        <div class="sec-label">Linens</div>
+        <div id="g-linens"></div>
+      </div>
+
+      <div class="blk" data-blk="linencolor">
+        <label for="linen-colors">Preferred Color / Fabric (optional)</label>
+        <input type="text" id="linen-colors" placeholder="e.g. Ivory, Sage Shimmer, Blue and white">
+      </div>
+
+      <div class="blk" data-blk="arches">
+        <div class="sec-label">Arches & Ceremony</div>
+        <div id="g-arches"></div>
+      </div>
+
+      <div class="blk" data-blk="bars">
+        <div class="sec-label">Bars</div>
+        <div id="g-bars"></div>
+      </div>
     </div>
     <div class="nav-row">
-      <button class="btn btn-back" onclick="back(4)">← Back</button>
-      <button class="btn btn-primary" onclick="next(4)">Continue →</button>
+      <button class="btn btn-back" onclick="back()">← Back</button>
+      <button class="btn btn-primary" onclick="next()">Continue →</button>
     </div>
   </div>
 
-  <!-- ════════════════════════════
-       STEP 5 — Logistics
-  ════════════════════════════ -->
-  <div class="step" id="step-5">
+  <!-- ═════════ LOGISTICS ═════════ -->
+  <div class="step" id="step-logistics">
     <div class="step-header">
-      <div class="step-eyebrow">Step 05 of 06</div>
+      <div class="step-eyebrow" data-eyebrow></div>
       <h2 class="step-title">Logistics & site details.</h2>
       <p class="step-desc">This is where the real planning happens. Be as specific as you can.</p>
     </div>
     <div class="card">
 
-      <div class="sec-label">Site Restrictions</div>
-      <div class="tile-grid">
-        <div class="tile"><input type="checkbox" id="sr-drive" name="sr" value="No driving on property"><label for="sr-drive">No driving on the property</label></div>
-        <div class="tile"><input type="checkbox" id="sr-stake" name="sr" value="No staking into ground"><label for="sr-stake">No staking into the ground</label></div>
-        <div class="tile"><input type="checkbox" id="sr-power" name="sr" value="Power limitations"><label for="sr-power">Power limitations at this location</label></div>
-        <div class="tile"><input type="checkbox" id="sr-dates" name="sr" value="Specific delivery/pickup dates"><label for="sr-dates">Must deliver / pick up on specific dates or times</label></div>
+      <div class="callout hide" data-blk="unsurenote" style="margin-top:0;margin-bottom:1.4rem">
+        <strong>No problem — we'll help you plan it.</strong> Tell us what you're picturing in the notes box at the bottom of this page and we'll take it from there.
       </div>
 
-      <div class="sec-label">Weather & Rain Plan</div>
-      <div class="tile-grid c2">
-        <div class="tile radio"><input type="radio" name="rainplan" id="rp-yes" value="Yes — I want a plan"><label for="rp-yes">Yes — I want a rain plan</label></div>
-        <div class="tile radio"><input type="radio" name="rainplan" id="rp-disc" value="Let's discuss"><label for="rp-disc">Let's discuss options</label></div>
-        <div class="tile radio"><input type="radio" name="rainplan" id="rp-no" value="Not needed"><label for="rp-no">Not needed / covered venue</label></div>
-        <div class="tile radio"><input type="radio" name="rainplan" id="rp-uns" value="Unsure"><label for="rp-uns">Not sure yet</label></div>
+      <div class="blk">
+        <div class="sec-label">Truck Access</div>
+        <p class="sub-note">Can a delivery truck get within 25 feet of the setup area?</p>
+        <div id="g-truck"></div>
       </div>
 
-      <div class="sec-label">Vendor & Production Needs</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="vn-cat" name="vn" value="Catering Tent"><label for="vn-cat">Catering Tent</label></div>
-        <div class="tile"><input type="checkbox" id="vn-buf" name="vn" value="Buffet Tables"><label for="vn-buf">Buffet Tables</label></div>
-        <div class="tile"><input type="checkbox" id="vn-gen" name="vn" value="Generator"><label for="vn-gen">Generator</label></div>
-        <div class="tile"><input type="checkbox" id="vn-stage" name="vn" value="Stage"><label for="vn-stage">Stage</label></div>
-        <div class="tile"><input type="checkbox" id="vn-dance" name="vn" value="Dance Floor"><label for="vn-dance">Dance Floor</label></div>
-        <div class="tile"><input type="checkbox" id="vn-fog" name="vn" value="Outdoor Fogging (Bug Repellant)"><label for="vn-fog">Outdoor Fogging Service</label></div>
-        <div class="tile"><input type="checkbox" id="vn-heat" name="vn" value="Tent Heaters"><label for="vn-heat">Tent Heaters</label></div>
+      <div class="blk">
+        <div class="sec-label">Site Restrictions</div>
+        <p class="sub-note">Check anything that applies to the site.</p>
+        <div id="g-sr"></div>
       </div>
 
-      <div class="sec-label">Entertainment</div>
-      <div class="tile-grid c2">
-        <div class="tile"><input type="checkbox" id="en-dj" name="ent" value="DJ"><label for="en-dj">DJ</label></div>
-        <div class="tile"><input type="checkbox" id="en-band" name="ent" value="Band"><label for="en-band">Band</label></div>
-        <div class="tile"><input type="checkbox" id="en-djtable" name="ent" value="DJ Table"><label for="en-djtable">DJ Table</label></div>
+      <div class="blk" data-blk="deliv">
+        <div class="sec-label">Delivery & Pickup Timing</div>
+        <div class="field-row">
+          <div class="field-group"><label for="del-date">Delivery Date</label><input type="date" id="del-date"></div>
+          <div class="field-group"><label for="del-time">Delivery Time / Window</label><input type="time" id="del-time"></div>
+        </div>
+        <div class="field-row">
+          <div class="field-group"><label for="pu-date">Pickup Date</label><input type="date" id="pu-date"></div>
+          <div class="field-group"><label for="pu-time">Pickup Time / Window</label><input type="time" id="pu-time"></div>
+        </div>
       </div>
 
-      <div class="field-group" style="margin-top:1.25rem">
+      <div class="blk">
+        <div class="sec-label">Electrical Power</div>
+        <p class="sub-note">Is electrical power available at the setup location?</p>
+        <div id="g-power"></div>
+      </div>
+
+      <div class="blk" data-blk="powerdist">
+        <p class="sub-note">We offer power distribution for vendors, catering, entertainment and more. Would you like it included in your estimate?</p>
+        <div id="g-powerdist"></div>
+      </div>
+
+      <div class="blk" data-blk="restroom">
+        <div class="sec-label">Luxury Restroom Trailer</div>
+        <p class="sub-note">Would you like a quote for a luxury restroom trailer rental?</p>
+        <div id="g-restroom"></div>
+      </div>
+
+      <div class="blk" data-blk="setup">
+        <div class="sec-label">Table & Chair Setup / Breakdown</div>
+        <p class="sub-note">Would you like us to set up and break down your tables and chairs?</p>
+        <div id="g-setup"></div>
+      </div>
+
+      <div class="blk" data-blk="rain">
+        <div class="sec-label">Weather & Rain Plan</div>
+        <div id="g-rain"></div>
+      </div>
+
+      <div class="blk" data-blk="permit">
+        <div class="sec-label">Tent Permit Needed?</div>
+        <p class="sub-note">Would you like assistance obtaining your tent permit, if required?</p>
+        <div id="g-permit"></div>
+      </div>
+
+      <div class="blk" data-blk="equip">
+        <div class="sec-label">Additional Rental Equipment & Services</div>
+        <div id="g-equip"></div>
+      </div>
+
+      <div class="blk">
         <label for="site-notes">Anything else we should know about the site or your vision?</label>
         <textarea id="site-notes" placeholder="Slopes, access road width, parking proximity, unique layout ideas, special requests, vendor coordination needs…"></textarea>
       </div>
@@ -906,33 +911,30 @@
       <div class="callout">
         <strong>The more you share here, the less back-and-forth you'll need later.</strong> We've worked at dozens of Connecticut venues and properties — if there's a known quirk, we've probably seen it.
       </div>
-
     </div>
     <div class="nav-row">
-      <button class="btn btn-back" onclick="back(5)">← Back</button>
-      <button class="btn btn-primary" onclick="next(5)">Review & Submit →</button>
+      <button class="btn btn-back" onclick="back()">← Back</button>
+      <button class="btn btn-primary" onclick="next()">Review & Submit →</button>
     </div>
   </div>
 
-  <!-- ════════════════════════════
-       STEP 6 — Review
-  ════════════════════════════ -->
-  <div class="step" id="step-6">
+  <!-- ═════════ REVIEW ═════════ -->
+  <div class="step" id="step-review">
     <div class="step-header">
-      <div class="step-eyebrow">Step 06 of 06</div>
+      <div class="step-eyebrow" data-eyebrow></div>
       <h2 class="step-title">Review your answers.</h2>
-      <p class="step-desc">Everything look right? Hit submit and we'll be in touch within 24 hours.</p>
+      <p class="step-desc">Everything look right? Use "Edit" to change anything, then hit submit and we'll be in touch.</p>
     </div>
     <div class="card">
       <div id="summary-content"></div>
     </div>
     <div class="nav-row">
-      <button class="btn btn-back" onclick="back(6)">← Back</button>
-      <button class="btn btn-primary" onclick="submitForm()">Submit ✓</button>
+      <button class="btn btn-back" onclick="back()">← Back</button>
+      <button class="btn btn-primary" id="submit-btn" onclick="submitForm()">Submit ✓</button>
     </div>
   </div>
 
-</div><!-- /form-outer -->
+</div>
 
 <!-- SUCCESS -->
 <div class="form-outer">
@@ -944,7 +946,7 @@
     </div>
     <h2 class="success-title">We've got you covered.</h2>
     <p class="success-body">
-      Thank you for taking the time to fill this out. We'll review your details and reach out within 24 hours to discuss next steps and get your estimate started.
+      Thank you for taking the time to fill this out. We'll review your details and be in touch to discuss next steps and get your estimate started.
     </p>
     <p class="success-sig">— Taylor & the WT Rental Team</p>
     <p style="margin-top:1.5rem; font-size:0.8rem; color:var(--ink-muted);">(860) 968-7027 · WTRental.net</p>
@@ -952,159 +954,515 @@
 </div>
 
 <script>
-  let cur = 1;
-  const total = 6;
+/* ══════════════════════════════════════════════════════════
+   EMAILJS SETTINGS
+══════════════════════════════════════════════════════════ */
+const EMAILJS_PUBLIC_KEY  = '6nu6HiNfzU297KJdl';
+const EMAILJS_SERVICE_ID  = 'service_xmxe5uf';
+const EMAILJS_TEMPLATE_ID = 'template_9bz68vp';
+const TO_EMAIL            = 'wtrentalandservicesllc@gmail.com';
 
-  function v(id)  { const el=document.getElementById(id); return el ? el.value.trim()||'—' : '—'; }
-  function chk(n) { return [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.value).join(', ')||'—'; }
-  function rad(n) { const e=document.querySelector(`input[name="${n}"]:checked`); return e?e.value:'—'; }
+/* ══════════════════════════════════════════════════════════
+   OPTION LISTS — edit names, seating capacities, etc. here.
+   Plain text = just a name.  {v:'Name', cap:'seats 8'} adds a small caption.
+   {ex:true} = exclusive (picking it clears the others, e.g. "None Needed").
+══════════════════════════════════════════════════════════ */
+const NEED = {
+  full:        'Full event rentals — tent, furniture, lighting & more',
+  individual:  'Individual items — tables, chairs, dance floor, etc.',
+  tent:        'Tent rental only',
+  contingency: 'Contingency tent / weather backup',
+  lighting:    'Lighting installation only',
+  unsure:      "I'm not sure — I need help with my event planning"
+};
 
-  function showCond(id, show) {
-    document.getElementById(id).classList.toggle('show', show);
+const CFG = {
+  loc:        ['Private Residence', 'Event Venue'],
+  eventType:  ['Wedding', 'Bridal Shower', 'Corporate / Party', 'Other'],
+  ceremony:   ['Yes', 'No', 'Not sure yet'],
+  chairplan:  ['Separate ceremony and reception chairs', 'Same chairs for ceremony and reception', 'Ceremony chairs only'],
+  dining:     ['Buffet', 'Sit-Down Dinner', 'Food Trucks', 'Other / Not Sure'],
+
+  tentneed:   ['Tent for my main event', 'Contingency tent / weather backup plan', 'Additional tenting for an existing venue or structure', 'No tent needed', "I'd like your recommendation"],
+  surface:    ['Grass / Lawn', 'Asphalt', 'Concrete', 'Gravel', 'Patio / Pavers', 'Sand', 'Other / Unsure'],
+  tentstyle:  ['Stillwater Sailcloth', 'High Peak Pole Tent', 'Traditional Pole Tent', 'Frame Tent', 'Clear Top Frame Tent', 'Glamping Tent (Boho)', 'Not Sure Yet'],
+  sidewalls:  ['Cathedral Window (Standard)', 'Clear Sidewalls', 'Solid White', 'Open / No Sidewalls'],
+  drapery:    ['Full Ceiling / Tent Liner', 'Sectional Tent Drapery', 'Entrance Drapery', 'Pole Covers'],
+  permit:     ['Yes — I would like assistance', "No — I'll handle it myself", 'Not sure yet'],
+
+  chairs:     ['White Padded Garden Chairs', 'Fruitwood Folding Chairs', 'Natural Crossback Chairs', 'Farm Benches', 'Basic Folding Chairs'],
+  dinetables: [
+    '60" Round Tables Seat 8 Guests',
+    '72" Round Tables Seat 10 Guests',
+    "8' Rectangle Tables Seat 8 Guests",
+    "6' Rectangle Tables Seat 6 Guests",
+    "9 1/2' Farm Tables Seat 10 Guests"
+  ],
+  addtables:  [
+    'Buffet Table', 'Cake Table', 'Dessert Table', 'Gift Table', 'Memorial Table', 'Place Card Table',
+    'Sweetheart Table Seats 2 Guests', 'Head Table',
+    {v:'Cocktail / Hightop Table', cap:'standing, approx. 4–6 guests'}, 'DJ Table'
+  ],
+  specialty:  ['Outdoor Lounge Furniture Package'],
+  lighting:   [
+    'Basic Perimeter Globe Lighting', 'LED Dimmable Bistro Lighting', 'Upgraded Garland-Accented Bistro Lighting',
+    'Outdoor Light Posts', 'Crystal Chandeliers', 'Farmhouse Chandeliers', 'Battery-Powered Wireless Uplighting',
+    {v:"I'd like a Lighting Recommendation", ex:true}, {v:'No Lighting Needed', ex:true}
+  ],
+  flooring:   ['Dance Floor', 'Full Tent Flooring', {v:'No Flooring Needed', ex:true}],
+  dfpattern:  ['Single finish', 'Mixed-color checkered pattern'],
+  finish:     ['White', 'Black', 'Light Maple', 'Dark Maple', 'Dark Oak'],
+  linens:     ['All tables', 'Select tables', 'Provided by caterer', 'None needed'],
+  arches:     ['Wood Pergola Arch', 'Arrowhead Arch', 'Hexagon Arch', 'Photo Frame Arch', 'White Lattice Arch', 'White Birch Arch', {v:'None Needed', ex:true}, {v:'Undecided', ex:true}],
+  bars:       ['Elegant White Beadboard Bar', 'Live Edge Wine Barrel Bar', 'Wood Burnt Bar', 'Reclaimed Barnwood Bar', 'Heritage Timber Bar', 'Two-Tier Linen-Draped Bar', 'Basic Bar Setup', {v:'None Needed', ex:true}, {v:'Undecided', ex:true}],
+
+  truck:      ['Yes', 'No', 'Not sure'],
+  sr:         [
+    'No driving on the property', 'No staking into the ground', 'Stairs between truck and setup area', 'Slopes / uneven ground',
+    'Narrow access (gates, driveways, tight turns)', 'Overhead obstructions (trees, wires, etc.)', 'Irrigation / underground utilities',
+    'Power limitations at this location', 'Must deliver / pick up on specific dates or times'
+  ],
+  power:      ['Yes — power is available', 'Limited power', 'No power available', 'Not sure'],
+  powerdist:  ['Yes — please include power distribution', 'No', 'Tell me more'],
+  restroom:   ['Yes — please quote a restroom trailer', 'No', 'Tell me more'],
+  setup:      ['Yes — setup and breakdown of tables & chairs', "No — we'll handle it ourselves", 'Not sure yet'],
+  rain:       ["Yes — I want a rain plan", "Let's discuss options", 'Not needed / covered venue', 'Not sure yet'],
+  equip:      [
+    'Catering / Service Tent', 'Stage / Band Platform', 'Tent Heater', 'Patio Heaters', 'Generator', 'Champagne Wall',
+    'Outdoor Bug Fogging Service', 'Pipe & Drape', 'Floral Backdrop / Wall',
+    {v:"I'd like more information", ex:true}, {v:'None Needed', ex:true}
+  ]
+};
+const SR_TIMES = 'Must deliver / pick up on specific dates or times';
+const CHAIR_SHARED = 'Same chairs for ceremony and reception';
+const CHAIR_SEP    = 'Separate ceremony and reception chairs';
+const CHAIR_CER    = 'Ceremony chairs only';
+
+/* ══════════════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function tiles(host, name, list, opt) {
+  opt = opt || {};
+  const radio = !!opt.radio;
+  const el = $(host);
+  el.className = 'tile-grid ' + (opt.cols ? 'c' + opt.cols : 'c2');
+  el.innerHTML = list.map((it, i) => {
+    const o = typeof it === 'string' ? {v: it} : it;
+    const id = name + '-' + i;
+    const shown = o.t || o.v;
+    return '<div class="tile ' + (radio ? 'radio' : '') + '">' +
+      '<input type="' + (radio ? 'radio' : 'checkbox') + '" id="' + id + '" name="' + name + '" value="' + esc(o.v) + '"' + (o.ex ? ' data-ex="1"' : '') + '>' +
+      '<label for="' + id + '"><span class="lbl">' + esc(shown) + (o.cap ? '<small>' + esc(o.cap) + '</small>' : '') + '</span></label>' +
+      (opt.qty ? '<input type="number" class="qty" min="1" max="999" data-qty-for="' + id + '" placeholder="Qty (optional)" aria-label="Quantity for ' + esc(o.v) + '">' : '') +
+      '</div>';
+  }).join('');
+}
+
+const val = n => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; };
+const raw = n => [...document.querySelectorAll('input[name="' + n + '"]:checked')].map(e => e.value);
+const txt = id => { const e = $(id); return e ? e.value.trim() : ''; };
+function withQty(n) {
+  return [...document.querySelectorAll('input[name="' + n + '"]:checked')].map(e => {
+    const q = document.querySelector('[data-qty-for="' + e.id + '"]');
+    const qty = q && q.value ? parseInt(q.value, 10) : 0;
+    return e.value + (qty > 0 ? '  ×  ' + qty : '');
+  });
+}
+function fmtDate(v) {
+  if (!v) return '';
+  const p = v.split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+}
+function fmtTime(v) {
+  if (!v) return '';
+  const p = v.split(':').map(Number);
+  const h = p[0] % 12 || 12;
+  return h + ':' + String(p[1]).padStart(2, '0') + ' ' + (p[0] >= 12 ? 'PM' : 'AM');
+}
+
+/* ══════════════════════════════════════════════════════════
+   STEP FLOW — which steps each request type sees
+══════════════════════════════════════════════════════════ */
+const STEP_LABEL = {contact:'Contact', event:'Event', tent:'Tent', rentals:'Rentals', logistics:'Logistics', review:'Review'};
+const FLOW = {
+  full:        ['contact','event','tent','rentals','logistics','review'],
+  individual:  ['contact','event','rentals','logistics','review'],
+  tent:        ['contact','event','tent','logistics','review'],
+  contingency: ['contact','event','tent','logistics','review'],
+  lighting:    ['contact','event','rentals','logistics','review'],
+  unsure:      ['contact','event','tent','rentals','logistics','review']
+};
+let cur = 'contact';
+const steps = () => FLOW[val('need') || 'full'];
+
+/* ══════════════════════════════════════════════════════════
+   CONDITIONAL RULES — which question blocks are visible
+══════════════════════════════════════════════════════════ */
+function S() {
+  return {
+    need: val('need') || 'full',
+    ev: val('event-type'),
+    cer: val('ceremony'),
+    chair: val('chairplan'),
+    tent: val('tentneed'),
+    fl: raw('flooring'),
+    sr: raw('sr'),
+    lin: val('linens')
+  };
+}
+const rent    = s => ['full','individual','unsure'].includes(s.need);
+const tentOn  = s => s.tent !== 'No tent needed';
+const wedCer  = s => s.ev === 'Wedding' && s.cer === 'Yes';
+const RULES = {
+  pkg:        s => rent(s),
+  evother:    s => s.ev === 'Other' || s.ev === 'Corporate / Party',
+  ceremony:   s => s.ev === 'Wedding',
+  chairplan:  s => wedCer(s),
+  chairnote:  s => wedCer(s) && s.chair === CHAIR_SHARED,
+
+  tsize: tentOn, tsurface: tentOn, tstyle: tentOn, tsidewalls: tentOn, tdrapery: tentOn,
+
+  seating:    s => rent(s),
+  cerseating: s => rent(s) && wedCer(s) && s.chair === CHAIR_SEP,
+  tables:     s => rent(s),
+  addtables:  s => rent(s),
+  specialty:  s => rent(s),
+  lighting:   s => ['full','individual','lighting','unsure'].includes(s.need),
+  floor:      s => rent(s),
+  dfdetail:   s => rent(s) && s.fl.includes('Dance Floor'),
+  linens:     s => rent(s),
+  linencolor: s => rent(s) && ['All tables','Select tables'].includes(s.lin),
+  arches:     s => rent(s) && s.ev !== 'Corporate / Party',
+  bars:       s => rent(s),
+
+  unsurenote: s => s.need === 'unsure',
+  deliv:      s => s.sr.includes(SR_TIMES),
+  powerdist:  s => s.need !== 'lighting',
+  restroom:   s => s.need !== 'lighting',
+  permit:     s => FLOW[s.need].includes('tent') && tentOn(s),
+  setup:      s => rent(s),
+  rain:       s => ['full','individual','tent','unsure'].includes(s.need),
+  equip:      s => ['full','individual','tent','contingency','unsure'].includes(s.need)
+};
+
+function applyLogic() {
+  const s = S();
+  document.querySelectorAll('[data-blk]').forEach(el => {
+    const rule = RULES[el.dataset.blk];
+    el.classList.toggle('hide', rule ? !rule(s) : false);
+  });
+}
+
+function chairLabel(s) {
+  if (wedCer(s) && s.chair === CHAIR_CER) return 'Ceremony Chairs';
+  if (wedCer(s) && s.chair === CHAIR_SEP) return 'Reception Chairs';
+  return 'Seating';
+}
+
+function refresh() {
+  applyLogic();
+  const s = S(), list = steps();
+  // pills
+  $('pills').innerHTML = list.map(k => {
+    const i = list.indexOf(k), c = list.indexOf(cur);
+    return '<div class="step-pill ' + (k === cur ? 'active' : (i < c ? 'done' : '')) + '">' + STEP_LABEL[k] + '</div>';
+  }).join('');
+  $('step-counter').textContent = 'Step ' + (list.indexOf(cur) + 1) + ' of ' + list.length;
+  // eyebrows
+  list.forEach((k, i) => {
+    const e = document.querySelector('#step-' + k + ' [data-eyebrow]');
+    if (e) e.textContent = 'Step ' + String(i + 1).padStart(2, '0') + ' of ' + String(list.length).padStart(2, '0');
+  });
+  // dynamic labels
+  $('seating-label').textContent = chairLabel(s);
+  if (s.need === 'lighting') {
+    $('rentals-title').textContent = 'Lighting.';
+    $('rentals-desc').textContent = 'Tell us what you have in mind — nothing is final yet.';
+  } else {
+    $('rentals-title').textContent = 'Tables, seating & decor.';
+    $('rentals-desc').textContent = "Check everything you're thinking about — add a quantity if you know it. Nothing is final yet.";
   }
+}
 
-  function updateProgress(n) {
-    for (let i=1; i<=total; i++) {
-      const p = document.getElementById(`pill-${i}`);
-      p.classList.remove('active','done');
-      if (i===n) p.classList.add('active');
-      else if (i<n) p.classList.add('done');
+/* ══════════════════════════════════════════════════════════
+   NAVIGATION + VALIDATION
+══════════════════════════════════════════════════════════ */
+function showStep(k) {
+  document.querySelectorAll('.step').forEach(x => x.classList.remove('active'));
+  $('step-' + k).classList.add('active');
+  cur = k;
+  if (k === 'review') buildReview();
+  refresh();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function validate(k) {
+  let ok = true;
+  function check(id, errId, fn) {
+    const el = $(id), err = $(errId), pass = fn(el);
+    el.classList.toggle('err', !pass);
+    if (err) err.classList.toggle('show', !pass);
+    if (!pass) ok = false;
+  }
+  if (k === 'contact') {
+    check('name',  'err-name',  e => e.value.trim() !== '');
+    check('phone', 'err-phone', e => e.value.trim() !== '');
+    check('email', 'err-email', e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()));
+  }
+  if (k === 'event') {
+    const hasNeed = !!val('need');
+    $('err-need').classList.toggle('show', !hasNeed);
+    if (!hasNeed) ok = false;
+    check('date',   'err-date',   e => e.value !== '');
+    check('guests', 'err-guests', e => e.value.trim() !== '' && parseInt(e.value, 10) > 0);
+    check('venue',  'err-venue',  e => e.value.trim() !== '');
+  }
+  return ok;
+}
+
+function next() {
+  if (!validate(cur)) return;
+  const list = steps(), i = list.indexOf(cur);
+  showStep(list[Math.min(i + 1, list.length - 1)]);
+}
+function back() {
+  const list = steps(), i = list.indexOf(cur);
+  showStep(list[Math.max(i - 1, 0)]);
+}
+
+/* ══════════════════════════════════════════════════════════
+   COLLECT ANSWERS (only questions the customer actually saw)
+══════════════════════════════════════════════════════════ */
+function collect() {
+  const s = S(), st = steps(), out = [];
+  const vis = b => RULES[b](s);
+  const sec = (step, title, rows) => {
+    if (!st.includes(step)) return;
+    const r = rows.filter(x => x[1]);
+    if (r.length) out.push({step: step, title: title, rows: r});
+  };
+  const NL = a => a.join('\n');
+
+  sec('contact', 'Contact Information', [
+    ['Client Name(s)', txt('name')],
+    ['Phone', txt('phone')],
+    ['Email', txt('email')],
+    ['How They Heard', txt('referral')]
+  ]);
+
+  sec('event', 'Event Details', [
+    ['Request Type', NEED[val('need')] || ''],
+    ['Event Date', fmtDate($('date').value)],
+    ['Guest Count', txt('guests')],
+    ['Venue / Location', txt('venue')],
+    ['Location Type', val('loc')],
+    ['Event Type', val('event-type')],
+    ['About the Event', vis('evother') ? txt('ev-other') : ''],
+    ['Ceremony On Site', vis('ceremony') ? val('ceremony') : ''],
+    ['Ceremony Seating Plan', vis('chairplan') ? val('chairplan') : ''],
+    ['Dining Style', NL(raw('dining'))]
+  ]);
+
+  if (st.includes('tent')) {
+    const tentRows = [['Tenting Needs', val('tentneed')]];
+    if (tentOn(s)) {
+      tentRows.push(
+        ['Tent Size', txt('tent-size')],
+        ['Installation Surface', val('surface')],
+        ['Tent Style', NL(raw('tentstyle'))],
+        ['Sidewalls', NL(raw('sidewalls'))],
+        ['Drapery / Interior', NL(raw('drapery'))]
+      );
     }
-    document.getElementById('step-counter').textContent = `Step ${n} of ${total}`;
+    sec('tent', 'Tent & Structure', tentRows);
   }
 
-  function showStep(n) {
-    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-    document.getElementById(`step-${n}`).classList.add('active');
-    cur = n;
-    updateProgress(n);
-    window.scrollTo({top:0, behavior:'smooth'});
+  if (st.includes('rentals')) {
+    const df = [val('dfpattern'), raw('finish').join(' + ')].filter(Boolean).join(': ');
+    sec('rentals', 'Tables, Seating & Decor', [
+      [chairLabel(s), vis('seating') ? NL(withQty('chairs')) : ''],
+      ['Ceremony Chairs', vis('cerseating') ? txt('cer-seating') : ''],
+      ['Guest Dining Tables', vis('tables') ? NL(withQty('dinetables')) : ''],
+      ['Additional / Specialty Tables', vis('addtables') ? NL(withQty('addtables')) : ''],
+      ['Specialty Furniture', vis('specialty') ? NL(raw('specialty')) : ''],
+      ['Lighting', vis('lighting') ? NL(raw('lighting')) : ''],
+      ['Flooring', vis('floor') ? NL(raw('flooring')) : ''],
+      ['Dance Floor Finish', vis('dfdetail') ? df : ''],
+      ['Linens', vis('linens') ? val('linens') : ''],
+      ['Linen Color / Fabric', vis('linencolor') ? txt('linen-colors') : ''],
+      ['Arches', vis('arches') ? NL(raw('arches')) : ''],
+      ['Bars', vis('bars') ? NL(raw('bars')) : '']
+    ]);
   }
 
-  function validate(n) {
-    let ok = true;
-    function check(id, errId, fn) {
-      const el=document.getElementById(id), err=document.getElementById(errId);
-      const pass=fn(el);
-      el.classList.toggle('err',!pass);
-      if(err) err.classList.toggle('show',!pass);
-      if(!pass) ok=false;
-    }
-    if (n===1) {
-      check('name','err-name', el=>el.value.trim()!=='');
-      check('phone','err-phone', el=>el.value.trim()!=='');
-      check('email','err-email', el=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-    }
-    if (n===2) {
-      check('date','err-date', el=>el.value!=='');
-      check('guests','err-guests', el=>el.value.trim()!==''&&parseInt(el.value)>0);
-      check('venue','err-venue', el=>el.value.trim()!=='');
-    }
-    return ok;
+  const dv = vis('deliv');
+  const del = [fmtDate($('del-date').value), fmtTime($('del-time').value)].filter(Boolean).join(' at ');
+  const pu  = [fmtDate($('pu-date').value),  fmtTime($('pu-time').value)].filter(Boolean).join(' at ');
+  sec('logistics', 'Logistics & Site Details', [
+    ['Truck Within 25 ft of Setup', val('truck')],
+    ['Site Restrictions', NL(raw('sr'))],
+    ['Requested Delivery', dv ? del : ''],
+    ['Requested Pickup', dv ? pu : ''],
+    ['Electrical Power Available', val('power')],
+    ['Power Distribution Services', vis('powerdist') ? val('powerdist') : ''],
+    ['Luxury Restroom Trailer', vis('restroom') ? val('restroom') : ''],
+    ['Table & Chair Setup / Breakdown', vis('setup') ? val('setup') : ''],
+    ['Rain Plan', vis('rain') ? val('rain') : ''],
+    ['Tent Permit Assistance', vis('permit') ? val('permit') : ''],
+    ['Additional Equipment & Services', vis('equip') ? NL(raw('equip')) : ''],
+    ['Additional Notes', txt('site-notes')]
+  ]);
+
+  return out;
+}
+
+function buildReview() {
+  $('summary-content').innerHTML = collect().map(sec =>
+    '<div class="sum-sec"><div class="sum-head"><span class="sum-title">' + esc(sec.title) + '</span>' +
+    '<button type="button" class="edit-link" onclick="showStep(\'' + sec.step + '\')">Edit</button></div>' +
+    sec.rows.map(r => '<div class="summary-row"><span class="sum-key">' + esc(r[0]) + '</span><span class="sum-val">' + esc(r[1]) + '</span></div>').join('') +
+    '</div>'
+  ).join('');
+}
+
+/* ══════════════════════════════════════════════════════════
+   EMAIL (formatted HTML sent to your inbox)
+══════════════════════════════════════════════════════════ */
+function emailHtml(sections) {
+  const td1 = 'width:34%;padding:8px 12px;border-top:1px solid #E3ECF4;background:#F5F8FB;font-size:12px;font-weight:bold;color:#3D5060;vertical-align:top;';
+  const td2 = 'padding:8px 12px;border-top:1px solid #E3ECF4;font-size:14px;color:#1A2733;vertical-align:top;line-height:1.5;';
+  return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;">' +
+    sections.map(sec =>
+      '<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:18px;border:1px solid #C8D9E8;border-collapse:collapse;">' +
+      '<tr><td colspan="2" style="background:#2E4A6B;color:#ffffff;padding:9px 12px;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;">' + esc(sec.title) + '</td></tr>' +
+      sec.rows.map(r => '<tr><td style="' + td1 + '">' + esc(r[0]) + '</td><td style="' + td2 + '">' + esc(r[1]).replace(/\n/g, '<br>') + '</td></tr>').join('') +
+      '</table>'
+    ).join('') + '</div>';
+}
+function emailText(sections) {
+  return sections.map(sec => sec.title.toUpperCase() + '\n' + sec.rows.map(r => r[0] + ': ' + r[1].replace(/\n/g, ', ')).join('\n')).join('\n\n');
+}
+
+function collectData() {
+  const sections = collect();
+  return {
+    client_name:  txt('name'),
+    phone:        txt('phone'),
+    email:        txt('email'),
+    event_date:   fmtDate($('date').value),
+    guest_count:  txt('guests'),
+    venue:        txt('venue'),
+    request_type: NEED[val('need')] || '',
+    summary_html: emailHtml(sections),
+    summary_text: emailText(sections),
+    to_email:     TO_EMAIL
+  };
+}
+
+function sendViaEmailJS(params) {
+  return fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: EMAILJS_TEMPLATE_ID,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: params
+    })
+  }).then(res => {
+    if (!res.ok) return res.text().then(t => { throw new Error(t); });
+    return res;
+  });
+}
+
+function submitForm() {
+  const btn = $('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  sendViaEmailJS(collectData())
+    .then(() => {
+      document.querySelectorAll('.step').forEach(x => x.classList.remove('active'));
+      $('progress').style.display = 'none';
+      $('success').classList.add('show');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    })
+    .catch(err => {
+      console.error('EmailJS error:', err);
+      btn.disabled = false;
+      btn.textContent = 'Submit ✓';
+      alert('There was a problem sending your form. Please try again or call us at (860) 968-7027.');
+    });
+}
+
+/* ══════════════════════════════════════════════════════════
+   SMART BEHAVIOR (exclusive options, dance floor limits, presets)
+══════════════════════════════════════════════════════════ */
+function enforceFinish(last) {
+  const limit = val('dfpattern') === 'Mixed-color checkered pattern' ? 2 : 1;
+  const boxes = [...document.querySelectorAll('input[name="finish"]:checked')];
+  let extra = boxes.length - limit;
+  boxes.forEach(b => { if (extra > 0 && b !== last) { b.checked = false; extra--; } });
+}
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type === 'checkbox' && t.checked) {
+    const group = [...document.querySelectorAll('input[name="' + t.name + '"]')];
+    if (t.dataset.ex === '1') group.forEach(b => { if (b !== t) b.checked = false; });
+    else group.forEach(b => { if (b.dataset.ex === '1') b.checked = false; });
   }
-
-  function next(n) {
-    if (!validate(n)) return;
-    if (n===5) buildSummary();
-    showStep(n+1);
+  if (t.name === 'finish' || t.name === 'dfpattern') enforceFinish(t.name === 'finish' ? t : null);
+  if (t.name === 'need' && !val('tentneed')) {
+    const want = t.value === 'contingency' ? 'Contingency tent / weather backup plan' : (t.value === 'tent' ? 'Tent for my main event' : '');
+    if (want) { const r = document.querySelector('input[name="tentneed"][value="' + want.replace(/"/g, '\\"') + '"]'); if (r) r.checked = true; }
   }
+  refresh();
+});
 
-  function back(n) { showStep(n-1); }
+/* ══════════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════════ */
+(function init() {
+  tiles('g-need', 'need', Object.keys(NEED).map(k => ({v: k, t: NEED[k]})), {radio: true, cols: 1});
+  tiles('g-loc', 'loc', CFG.loc, {radio: true});
+  tiles('g-event-type', 'event-type', CFG.eventType, {radio: true});
+  tiles('g-ceremony', 'ceremony', CFG.ceremony, {radio: true, cols: 3});
+  tiles('g-chairplan', 'chairplan', CFG.chairplan, {radio: true, cols: 1});
+  tiles('g-dining', 'dining', CFG.dining);
 
-  function buildSummary() {
-    const rows = [
-      ['Client Name(s)', v('name')],
-      ['Phone', v('phone')],
-      ['Email', v('email')],
-      ['How Heard', v('referral')],
-      ['Event Date', v('date')],
-      ['Guest Count', v('guests')],
-      ['Venue / Location', v('venue')],
-      ['Location Type', rad('loc-type')],
-      ['Event Type', rad('event-type')],
-      ['Dining Style', chk('dining')],
-      ['Tent Style', chk('tent')],
-      ['Sidewalls', chk('sw')],
-      ['Permit', rad('permit')],
-      ['Flooring', rad('flooring')],
-      ['Floor Type', v('floor-type')],
-      ['Drapery / Interior', chk('drapery')],
-      ['Seating', chk('chairs')],
-      ['Tables', chk('tables')],
-      ['Floor Plan Extras', chk('fp')],
-      ['Lighting', chk('lighting')],
-      ['Bar Selection', chk('bars')],
-      ['Arches', chk('arches')],
-      ['Linens', rad('linens')],
-      ['Linen Colors', v('linen-colors')],
-      ['Site Restrictions', chk('sr')],
-      ['Rain Plan', rad('rainplan')],
-      ['Vendor / Production', chk('vn')],
-      ['Entertainment', chk('ent')],
-      ['Additional Notes', v('site-notes')],
-    ];
+  tiles('g-tentneed', 'tentneed', CFG.tentneed, {radio: true, cols: 1});
+  tiles('g-surface', 'surface', CFG.surface, {radio: true});
+  tiles('g-tentstyle', 'tentstyle', CFG.tentstyle);
+  tiles('g-sidewalls', 'sidewalls', CFG.sidewalls);
+  tiles('g-drapery', 'drapery', CFG.drapery);
+  tiles('g-permit', 'permit', CFG.permit, {radio: true, cols: 1});
 
-    document.getElementById('summary-content').innerHTML = rows.map(([k,val])=>`
-      <div class="summary-row">
-        <span class="sum-key">${k}</span>
-        <span class="sum-val">${val}</span>
-      </div>`).join('');
-  }
+  tiles('g-chairs', 'chairs', CFG.chairs, {qty: true});
+  tiles('g-dinetables', 'dinetables', CFG.dinetables, {qty: true});
+  tiles('g-addtables', 'addtables', CFG.addtables, {qty: true});
+  tiles('g-specialty', 'specialty', CFG.specialty);
+  tiles('g-lighting', 'lighting', CFG.lighting);
+  tiles('g-flooring', 'flooring', CFG.flooring, {cols: 3});
+  tiles('g-dfpattern', 'dfpattern', CFG.dfpattern, {radio: true});
+  tiles('g-finish', 'finish', CFG.finish, {cols: 3});
+  tiles('g-linens', 'linens', CFG.linens, {radio: true});
+  tiles('g-arches', 'arches', CFG.arches);
+  tiles('g-bars', 'bars', CFG.bars);
 
-  function collectData() {
-    return {
-      client_name:       v('name'),
-      phone:             v('phone'),
-      email:             v('email'),
-      how_heard:         v('referral'),
-      event_date:        v('date'),
-      guest_count:       v('guests'),
-      venue:             v('venue'),
-      location_type:     rad('loc-type'),
-      event_type:        rad('event-type'),
-      dining_style:      chk('dining'),
-      tent_style:        chk('tent'),
-      sidewalls:         chk('sw'),
-      permit:            rad('permit'),
-      flooring:          rad('flooring'),
-      floor_type:        v('floor-type'),
-      drapery:           chk('drapery'),
-      seating:           chk('chairs'),
-      tables:            chk('tables'),
-      floor_plan_extras: chk('fp'),
-      lighting:          chk('lighting'),
-      bars:              chk('bars'),
-      arches:            chk('arches'),
-      linens:            rad('linens'),
-      linen_colors:      v('linen-colors'),
-      site_restrictions: chk('sr'),
-      rain_plan:         rad('rainplan'),
-      vendor_needs:      chk('vn'),
-      entertainment:     chk('ent'),
-      site_notes:        v('site-notes'),
-      to_email:          'wtrentalandservicesllc@gmail.com',
-    };
-  }
+  tiles('g-truck', 'truck', CFG.truck, {radio: true, cols: 3});
+  tiles('g-sr', 'sr', CFG.sr, {cols: 1});
+  tiles('g-power', 'power', CFG.power, {radio: true});
+  tiles('g-powerdist', 'powerdist', CFG.powerdist, {radio: true, cols: 1});
+  tiles('g-restroom', 'restroom', CFG.restroom, {radio: true, cols: 1});
+  tiles('g-setup', 'setup', CFG.setup, {radio: true, cols: 1});
+  tiles('g-rain', 'rain', CFG.rain, {radio: true});
+  tiles('g-equip', 'equip', CFG.equip);
 
-  function submitForm() {
-    const submitBtn = document.querySelector('#step-6 .btn-primary');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-
-    sendViaEmailJS(collectData())
-      .then(() => {
-        document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-        document.querySelector('.progress-wrap').style.display = 'none';
-        document.getElementById('success').classList.add('show');
-        window.scrollTo({top:0,behavior:'smooth'});
-      })
-      .catch((err) => {
-        console.error('EmailJS error:', err);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit ✓';
-        alert('There was a problem sending your form. Please try again or call us at (860) 968-7027.');
-      });
-  }
+  refresh();
+})();
 </script>
 </body>
 </html>
