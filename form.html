@@ -772,13 +772,8 @@
 
       <div class="blk" data-blk="addtables">
         <div class="sec-label">Additional & Specialty Tables</div>
-        <p class="sub-note">Aside from guest dining tables, what other tables will you need?</p>
+        <p class="sub-note">Aside from guest dining tables, what other tables or specialty furniture will you need?</p>
         <div id="g-addtables"></div>
-      </div>
-
-      <div class="blk" data-blk="specialty">
-        <div class="sec-label">Specialty Furniture</div>
-        <div id="g-specialty"></div>
       </div>
 
       <div class="blk" data-blk="lighting">
@@ -909,7 +904,7 @@
       </div>
 
       <div class="callout">
-        <strong>The more you share here, the less back-and-forth you'll need later.</strong> We've worked at dozens of Connecticut venues and properties — if there's a known quirk, we've probably seen it.
+        <strong>The more you share here, the less back-and-forth you'll need later.</strong> We've worked at hundreds of Connecticut venues and properties — if there's a known quirk, we've probably seen it.
       </div>
     </div>
     <div class="nav-row">
@@ -990,8 +985,9 @@ const CFG = {
   drapery:    ['Full Ceiling / Tent Liner', 'Sectional Tent Drapery', 'Entrance Drapery', 'Pole Covers'],
   permit:     ['Yes — I would like assistance', "No — I'll handle it myself", 'Not sure yet'],
 
-  chairs:     ['White Padded Garden Chairs', 'Fruitwood Folding Chairs', 'Natural Crossback Chairs', 'Farm Benches', 'Basic Folding Chairs'],
+  chairs:     ['White Padded Garden Chairs', 'Fruitwood Folding Chairs', 'Natural Tone Crossback Chairs', 'Farm Benches', 'Basic Folding Chairs'],
   dinetables: [
+    '48" Round Tables Seat 6 Guests',
     '60" Round Tables Seat 8 Guests',
     '72" Round Tables Seat 10 Guests',
     "8' Rectangle Tables Seat 8 Guests",
@@ -1001,9 +997,8 @@ const CFG = {
   addtables:  [
     'Buffet Table', 'Cake Table', 'Dessert Table', 'Gift Table', 'Memorial Table', 'Place Card Table',
     'Sweetheart Table Seats 2 Guests', 'Head Table',
-    {v:'Cocktail / Hightop Table', cap:'standing, approx. 4–6 guests'}, 'DJ Table'
+    {v:'Cocktail / Hightop Table', cap:'standing, approx. 4–6 guests'}, 'DJ Table', 'Outdoor Lounge Furniture Package'
   ],
-  specialty:  ['Outdoor Lounge Furniture Package'],
   lighting:   [
     'Basic Perimeter Globe Lighting', 'LED Dimmable Bistro Lighting', 'Upgraded Garland-Accented Bistro Lighting',
     'Outdoor Light Posts', 'Crystal Chandeliers', 'Farmhouse Chandeliers', 'Battery-Powered Wireless Uplighting',
@@ -1013,14 +1008,14 @@ const CFG = {
   dfpattern:  ['Single finish', 'Mixed-color checkered pattern'],
   finish:     ['White', 'Black', 'Light Maple', 'Dark Maple', 'Dark Oak'],
   linens:     ['All tables', 'Select tables', 'Provided by caterer', 'None needed'],
-  arches:     ['Wood Pergola Arch', 'Arrowhead Arch', 'Hexagon Arch', 'Photo Frame Arch', 'White Lattice Arch', 'White Birch Arch', {v:'None Needed', ex:true}, {v:'Undecided', ex:true}],
-  bars:       ['Elegant White Beadboard Bar', 'Live Edge Wine Barrel Bar', 'Wood Burnt Bar', 'Reclaimed Barnwood Bar', 'Heritage Timber Bar', 'Two-Tier Linen-Draped Bar', 'Basic Bar Setup', {v:'None Needed', ex:true}, {v:'Undecided', ex:true}],
+  arches:     ['Wood Pergola Arch', 'Arrowhead Arch', 'Hexagon Arch', 'Photo Frame Arch', 'White Lattice Arch', 'White Birch Arch'],
+  bars:       ['Elegant White Beadboard Bar', 'Live Edge Wine Barrel Bar', 'Wood Burnt Bar', 'Reclaimed Barnwood Bar', 'Heritage Timber Bar', 'Two-Tier Linen-Draped Bar', 'Basic Bar Setup'],
 
   truck:      ['Yes', 'No', 'Not sure'],
   sr:         [
     'No driving on the property', 'No staking into the ground', 'Stairs between truck and setup area', 'Slopes / uneven ground',
     'Narrow access (gates, driveways, tight turns)', 'Overhead obstructions (trees, wires, etc.)', 'Irrigation / underground utilities',
-    'Power limitations at this location', 'Must deliver / pick up on specific dates or times'
+    'Specific Delivery and/or Pickup Dates or Times Required (Scheduling Restrictions)'
   ],
   power:      ['Yes — power is available', 'Limited power', 'No power available', 'Not sure'],
   powerdist:  ['Yes — please include power distribution', 'No', 'Tell me more'],
@@ -1029,11 +1024,11 @@ const CFG = {
   rain:       ["Yes — I want a rain plan", "Let's discuss options", 'Not needed / covered venue', 'Not sure yet'],
   equip:      [
     'Catering / Service Tent', 'Stage / Band Platform', 'Tent Heater', 'Patio Heaters', 'Generator', 'Champagne Wall',
-    'Outdoor Bug Fogging Service', 'Pipe & Drape', 'Floral Backdrop / Wall',
-    {v:"I'd like more information", ex:true}, {v:'None Needed', ex:true}
+    'Outdoor Bug Fogging Service', 'Pipe & Drape', 'Floral Backdrop / Wall', 'Wine Barrels', 'Hanging Rattan Basket Decor',
+    {v:"I'd like more information", ex:true}
   ]
 };
-const SR_TIMES = 'Must deliver / pick up on specific dates or times';
+const SR_TIMES = 'Specific Delivery and/or Pickup Dates or Times Required (Scheduling Restrictions)';
 const CHAIR_SHARED = 'Same chairs for ceremony and reception';
 const CHAIR_SEP    = 'Separate ceremony and reception chairs';
 const CHAIR_CER    = 'Ceremony chairs only';
@@ -1129,7 +1124,6 @@ const RULES = {
   cerseating: s => rent(s) && wedCer(s) && s.chair === CHAIR_SEP,
   tables:     s => rent(s),
   addtables:  s => rent(s),
-  specialty:  s => rent(s),
   lighting:   s => ['full','individual','lighting','unsure'].includes(s.need),
   floor:      s => rent(s),
   dfdetail:   s => rent(s) && s.fl.includes('Dance Floor'),
@@ -1287,7 +1281,6 @@ function collect() {
       ['Ceremony Chairs', vis('cerseating') ? txt('cer-seating') : ''],
       ['Guest Dining Tables', vis('tables') ? NL(withQty('dinetables')) : ''],
       ['Additional / Specialty Tables', vis('addtables') ? NL(withQty('addtables')) : ''],
-      ['Specialty Furniture', vis('specialty') ? NL(raw('specialty')) : ''],
       ['Lighting', vis('lighting') ? NL(raw('lighting')) : ''],
       ['Flooring', vis('floor') ? NL(raw('flooring')) : ''],
       ['Dance Floor Finish', vis('dfdetail') ? df : ''],
@@ -1443,7 +1436,6 @@ document.addEventListener('change', e => {
   tiles('g-chairs', 'chairs', CFG.chairs, {qty: true});
   tiles('g-dinetables', 'dinetables', CFG.dinetables, {qty: true});
   tiles('g-addtables', 'addtables', CFG.addtables, {qty: true});
-  tiles('g-specialty', 'specialty', CFG.specialty);
   tiles('g-lighting', 'lighting', CFG.lighting);
   tiles('g-flooring', 'flooring', CFG.flooring, {cols: 3});
   tiles('g-dfpattern', 'dfpattern', CFG.dfpattern, {radio: true});
